@@ -29,7 +29,7 @@ description: "Task list for Book Catalog and Search feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Verify existing setup only: package.json (vitest, @cloudflare/vitest-plugin, wrangler), vitest.config.ts (cloudflareTest with ./wrangler.jsonc), wrangler.jsonc (D1 binding DB -> bookstore-db), tests/. No new packages, no new config files.
+- [x] T001 Verify existing setup only: package.json (vitest, @cloudflare/vitest-plugin, wrangler), vitest.config.ts (cloudflareTest with ./wrangler.jsonc), wrangler.jsonc (D1 binding DB -> bookstore-db), tests/. No new packages, no new config files.
 - T002 (removed in review 2026-12-07): setup already exists, see T001
 - T003 (removed in review 2026-12-07): setup already exists, see T001
 - T004 (removed in review 2026-12-07): setup already exists, see T001
@@ -42,7 +42,7 @@ description: "Task list for Book Catalog and Search feature implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T005 Create migration `migrations/0001_initial.sql` with all six tables (categories, books, customers, orders, order_items, order_events) including all PK, FK, CHECK, UNIQUE, NOT NULL constraints per data-model.md
+- [x] T005 Create migration `migrations/0001_initial.sql` with all six tables (categories, books, customers, orders, order_items, order_events) including all PK, FK, CHECK, UNIQUE, NOT NULL constraints per data-model.md
   - `books.stock INTEGER NOT NULL CHECK (stock >= 0)`
   - All money as integer cents: `books.price_cents`, `order_items.unit_price_cents`, `orders.total_cents`
   - `orders.request_key UNIQUE`
@@ -50,22 +50,22 @@ description: "Task list for Book Catalog and Search feature implementation"
   - `customers.email UNIQUE`
   - FK cascade rules per data-model.md
   - Default timestamps `datetime('now')`
-- [ ] T006 Create seed file `sql/seed.sql` with:
+- [x] T006 Create seed file `sql/seed.sql` with:
   - At least 3 categories
   - **More than 10 books matching "database" in title OR author** (for AC-SEARCH-04)
   - **At least one book matching "database" in BOTH title AND author** (for duplicate prevention test)
   - Remaining books for general catalog
   - Sample customers, orders, order_items, order_events for FK integrity (minimal, not tested in this feature)
-- [ ] T007 [P] Create `src/db/schema.ts` — TypeScript types matching the six tables (Category, Book, Customer, Order, OrderItem, OrderEvent) with all fields
-- [ ] T008 Create `src/db/queries.ts` — Parameterized SQL query functions (using `?` placeholders only) for:
+- [x] T007 [P] Create `src/db/schema.ts` — TypeScript types matching the six tables (Category, Book, Customer, Order, OrderItem, OrderEvent) with all fields
+- [x] T008 Create `src/db/queries.ts` — Parameterized SQL query functions (using `?` placeholders only) for:
   - `selectAllBooks()` — ordered by `title COLLATE NOCASE, id`
   - `selectBookById(id)` — full detail
   - `searchBooks(query)` — `WHERE title LIKE ? OR author LIKE ?` with `%query%`, `ORDER BY title COLLATE NOCASE, id LIMIT 10`, DISTINCT
   - `selectAllCategories()` — ordered by name
-- [ ] T009 Create `src/utils/responses.ts` — JSON response helpers: `ok(data)`, `notFound(message)`, `badRequest(message)`, `serverError(message)`
-- [ ] T010 Apply migration and seed to local D1: `npx wrangler d1 migrations apply bookstore-db --local`, then `npx wrangler d1 execute bookstore-db --local --file sql/seed.sql`
-- [ ] T011 Verify schema and seed: `wrangler d1 execute bookstore-db --local --command="SELECT COUNT(*) FROM books WHERE title LIKE '%database%' OR author LIKE '%database%';"` returns >10
-- [ ] T011a Test setup: vitest.config.ts reads migrations/ with readD1Migrations and sql/seed.sql, passes them as test-only bindings; tests/apply-migrations.ts (setupFiles) applies them to the test D1 with applyD1Migrations, because the vitest D1 starts empty
+- [x] T009 Create `src/utils/responses.ts` — JSON response helpers: `ok(data)`, `notFound(message)`, `badRequest(message)`, `serverError(message)`
+- [x] T010 Apply migration and seed to local D1: `npx wrangler d1 migrations apply bookstore-db --local`, then `npx wrangler d1 execute bookstore-db --local --file sql/seed.sql`
+- [x] T011 Verify schema and seed: `wrangler d1 execute bookstore-db --local --command="SELECT COUNT(*) FROM books WHERE title LIKE '%database%' OR author LIKE '%database%';"` returns >10
+- [x] T011a Test setup: vitest.config.ts reads migrations/ with readD1Migrations and sql/seed.sql, passes them as test-only bindings; tests/apply-migrations.ts (setupFiles) applies them to the test D1 with applyD1Migrations, because the vitest D1 starts empty
 
 **Checkpoint**: Foundation ready — database schema applied, seed data verified (>10 "database" matches), DB layer complete. User story implementation can now begin.
 
@@ -81,15 +81,15 @@ description: "Task list for Book Catalog and Search feature implementation"
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T012 [P] [US1] Vitest test: `GET /api/books` returns 200 with array of BookSummary objects, ordered by title COLLATE NOCASE, id — in `tests/integration/books.test.ts`
+- [x] T012 [P] [US1] Vitest test: `GET /api/books` returns 200 with array of BookSummary objects, ordered by title COLLATE NOCASE, id — in `tests/integration/books.test.ts`
 - [ ] T013 [P] [US1] Vitest test: `GET /api/books` with empty catalog returns 200 with empty array — in `tests/integration/books.test.ts`
-- [ ] T014 [P] [US1] Vitest test: `GET /api/categories` returns 200 with array of Category objects — in `tests/integration/categories.test.ts`
+- [x] T014 [P] [US1] Vitest test: `GET /api/categories` returns 200 with array of Category objects — in `tests/integration/categories.test.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T015 [P] [US1] Create `src/routes/books.ts` — handler for `GET /api/books` using `selectAllBooks()` from queries.ts, returns `ok(books)`
-- [ ] T016 [P] [US1] Create `src/routes/categories.ts` — handler for `GET /api/categories` using `selectAllCategories()` from queries.ts, returns `ok(categories)`
-- [ ] T017 [US1] Wire routes in `src/index.ts` — mount `/api/books` and `/api/categories`
+- [x] T015 [P] [US1] Create `src/routes/books.ts` — handler for `GET /api/books` using `selectAllBooks()` from queries.ts, returns `ok(books)`
+- [x] T016 [P] [US1] Create `src/routes/categories.ts` — handler for `GET /api/categories` using `selectAllCategories()` from queries.ts, returns `ok(categories)`
+- [x] T017 [US1] Wire routes in `src/index.ts` — mount `/api/books` and `/api/categories`
 
 **Checkpoint**: User Story 1 fully functional — `GET /api/books` and `GET /api/categories` return 200 with correct data and ordering.
 
@@ -103,13 +103,13 @@ description: "Task list for Book Catalog and Search feature implementation"
 
 ### Tests for User Story 2 (REQUIRED per spec)
 
-- [ ] T018 [P] [US2] Vitest test: `GET /api/books/:id` returns 200 with BookDetail (includes description, isbn, published_date, created_at, updated_at) for existing book — in `tests/integration/books.test.ts`
-- [ ] T019 [P] [US2] Vitest test: `GET /api/books/:id` returns 404 with error response for non-existent ID (e.g., 999999) — in `tests/integration/books.test.ts`
+- [x] T018 [P] [US2] Vitest test: `GET /api/books/:id` returns 200 with BookDetail (includes description, isbn, published_date, created_at, updated_at) for existing book — in `tests/integration/books.test.ts`
+- [x] T019 [P] [US2] Vitest test: `GET /api/books/:id` returns 404 with error response for non-existent ID (e.g., 999999) — in `tests/integration/books.test.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Add handler in `src/routes/books.ts` for `GET /api/books/:id` using `selectBookById(id)` from queries.ts, returns `ok(book)` or `notFound('Book not found')`
-- [ ] T021 [US2] Ensure route parameter parsing and validation in `src/index.ts` (numeric ID, positive)
+- [x] T020 [P] [US2] Add handler in `src/routes/books.ts` for `GET /api/books/:id` using `selectBookById(id)` from queries.ts, returns `ok(book)` or `notFound('Book not found')`
+- [x] T021 [US2] Ensure route parameter parsing and validation in `src/index.ts` (numeric ID, positive)
 
 **Checkpoint**: User Story 2 fully functional — `GET /api/books/:id` returns 200 for valid, 404 for invalid.
 
@@ -123,22 +123,22 @@ description: "Task list for Book Catalog and Search feature implementation"
 
 ### Tests for User Story 3 (REQUIRED per spec - one per AC)
 
-- [ ] T022 [P] [US3] Vitest test AC-SEARCH-01: `GET /api/books/search?q=database` returns 200 with matching books (case-insensitive title/author) — in `tests/integration/books.test.ts`
-- [ ] T023 [P] [US3] Vitest test AC-SEARCH-02: `GET /api/books/search?q=DATABASE` returns same results as lowercase (case-insensitive) — in `tests/integration/books.test.ts`
-- [ ] T024 [P] [US3] Vitest test AC-SEARCH-03: `GET /api/books/search?q=unknown-book-xyz` returns 200 with empty array — in `tests/integration/books.test.ts`
-- [ ] T025 [P] [US3] Vitest test AC-SEARCH-04: `GET /api/books/search?q=database` returns at most 10 books (seed has >10 matches) — in `tests/integration/books.test.ts`
-- [ ] T026 [P] [US3] Vitest test AC-SEARCH-05: `GET /api/books/search?q=` (empty) and missing `q` return 400 — in `tests/integration/books.test.ts`
-- [ ] T027 [P] [US3] Vitest test: Search results ordered by `title COLLATE NOCASE, id` — in `tests/integration/books.test.ts`
-- [ ] T028 [P] [US3] Vitest test: Search results contain no duplicates (book matching both title and author appears once) — in `tests/integration/books.test.ts`
-- [ ] T029 [P] [US3] Vitest test: Whitespace-only query (e.g., `q=   `) returns 200 with results (searched as-is) — in `tests/integration/books.test.ts`
+- [x] T022 [P] [US3] Vitest test AC-SEARCH-01: `GET /api/books/search?q=database` returns 200 with matching books (case-insensitive title/author) — in `tests/integration/books.test.ts`
+- [x] T023 [P] [US3] Vitest test AC-SEARCH-02: `GET /api/books/search?q=DATABASE` returns same results as lowercase (case-insensitive) — in `tests/integration/books.test.ts`
+- [x] T024 [P] [US3] Vitest test AC-SEARCH-03: `GET /api/books/search?q=unknown-book-xyz` returns 200 with empty array — in `tests/integration/books.test.ts`
+- [x] T025 [P] [US3] Vitest test AC-SEARCH-04: `GET /api/books/search?q=database` returns at most 10 books (seed has >10 matches) — in `tests/integration/books.test.ts`
+- [x] T026 [P] [US3] Vitest test AC-SEARCH-05: `GET /api/books/search?q=` (empty) and missing `q` return 400 — in `tests/integration/books.test.ts`
+- [x] T027 [P] [US3] Vitest test: Search results ordered by `title COLLATE NOCASE, id` — in `tests/integration/books.test.ts`
+- [x] T028 [P] [US3] Vitest test: Search results contain no duplicates (book matching both title and author appears once) — in `tests/integration/books.test.ts`
+- [x] T029 [P] [US3] Vitest test: Whitespace-only query (e.g., `q=   `) returns 200 with results (searched as-is) — in `tests/integration/books.test.ts`
 
 ### Implementation for User Story 3
 
-- [ ] T030 [P] [US3] Add handler in `src/routes/books.ts` for `GET /api/books/search` using `searchBooks(query)` from queries.ts:
+- [x] T030 [P] [US3] Add handler in `src/routes/books.ts` for `GET /api/books/search` using `searchBooks(query)` from queries.ts:
   - Validate `q` parameter: exactly empty string or missing → `badRequest('Query parameter q is required')`
   - Whitespace-only → pass to search as-is
   - Returns `ok(results)` (array ≤10, ordered, distinct)
-- [ ] T031 [US3] Ensure search route wired in `src/index.ts` with proper query parameter handling
+- [x] T031 [US3] Ensure search route wired in `src/index.ts` with proper query parameter handling
 
 **Checkpoint**: User Story 3 fully functional — all AC-SEARCH-01..05 pass, plus ordering, deduplication, whitespace behavior verified.
 
@@ -148,11 +148,11 @@ description: "Task list for Book Catalog and Search feature implementation"
 
 **Purpose**: Validation, documentation, and cleanup
 
-- [ ] T032 Run full test suite: `npx vitest run` — all tests pass (US1, US2, US3)
-- [ ] T033 Run quickstart.md validation manually (curl all endpoints, verify responses)
-- [ ] T034 [P] Update API documentation if needed (contracts/openapi.yaml already complete)
+- [x] T032 Run full test suite: `npx vitest run` — all tests pass (US1, US2, US3)
+- [x] T033 Run quickstart.md validation manually (curl all endpoints, verify responses)
+- [x] T034 [P] Update API documentation if needed (contracts/openapi.yaml already complete)
 - T035 (removed in review 2026-12-07): no lint/format tooling in this project
-- [ ] T036 Verify no TypeScript errors (`npm run typecheck`)
+- [x] T036 Verify no TypeScript errors (`npm run typecheck`)
 - T037 (removed in review 2026-12-07): no lint/format tooling in this project
 
 ---
