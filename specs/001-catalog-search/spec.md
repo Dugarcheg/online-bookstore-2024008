@@ -54,7 +54,8 @@ A customer wants to find books by typing search terms that match against book ti
 2. **Given** books exist with "DATABASE" in title or author, **When** the customer searches for "DATABASE", **Then** the response contains the same matching books (AC-SEARCH-02).
 3. **Given** no books match "unknown-book-xyz", **When** the customer searches for "unknown-book-xyz", **Then** the response returns an empty list (AC-SEARCH-03).
 4. **Given** more than 10 books match a query, **When** the customer searches, **Then** the response contains at most 10 books (AC-SEARCH-04).
-5. **Given** an empty search query (exactly empty string or missing `q` parameter), **When** the customer searches, **Then** the response returns HTTP 400 (AC-SEARCH-05). Whitespace-only queries proceed to search and return results with HTTP 200.
+5. **Given** an empty search query (missing `q` parameter, or `q` that is empty after trimming leading and trailing whitespace), **When** the customer searches, **Then** the response returns HTTP 400 (AC-SEARCH-05).
+6. **Given** books exist with "database" in title or author, **When** the customer searches for "  database  " (spaces on both sides), **Then** the response contains the same books as a search for "database" (AC-SEARCH-06, CHG-001).
 
 ---
 
@@ -74,13 +75,14 @@ A customer wants to find books by typing search terms that match against book ti
 - **FR-004**: Search MUST be case-insensitive (AC-SEARCH-01, AC-SEARCH-02).
 - **FR-005**: Search results MUST be limited to a maximum of 10 books (AC-SEARCH-04).
 - **FR-006**: Search with no matching books MUST return an empty list, not an error (AC-SEARCH-03).
-- **FR-007**: Search with an exactly empty query string (`""`) or missing `q` parameter MUST return HTTP 400 (AC-SEARCH-05). Whitespace-only queries are not treated as empty; they are passed to the search logic as-is.
+- **FR-007**: Search with a missing `q` parameter, or a `q` that is empty after trimming (FR-SEARCH-06), MUST return HTTP 400 (AC-SEARCH-05). Changed by CHG-001.
 - **FR-008**: Book list and book detail endpoints MUST return HTTP 200 on success.
 - **FR-009**: Book detail endpoint MUST return HTTP 404 when the book does not exist.
 - **FR-010**: All search queries MUST use parameterized SQL to prevent injection (Constitution Principle IV).
 - **FR-011**: Search results MUST be ordered by title ascending (case-insensitive comparison), then by unique identifier ascending as a tie-breaker, ensuring deterministic ordering for testing.
 - **FR-012**: Search results MUST NOT contain duplicate books. Each book appears at most once per response, even if the query matches both the title and author fields.
 - **FR-013**: GET /api/books MUST return all books in the same order as FR-011; there is no pagination in this feature. Search remains limited to 10 books (FR-005).
+- **FR-SEARCH-06**: Search MUST trim leading and trailing whitespace from `q` before validation and matching (AC-SEARCH-06). Added by CHG-001, see docs/changes.md.
 
 ### Key Entities
 
@@ -107,7 +109,7 @@ A customer wants to find books by typing search terms that match against book ti
 - The API follows REST conventions over HTTP/JSON.
 - Authentication is not required for catalog browsing or search (public endpoints).
 - Search matches are simple substring matches (LIKE %query%) on title and author columns.
-- No leading/trailing whitespace trimming is performed. The raw query string is used as-is: exactly empty string or missing parameter returns 400; whitespace-only strings are searched normally and return HTTP 200 (results depend on data).
+- Leading and trailing whitespace is trimmed from `q` (FR-SEARCH-06, CHG-001). A whitespace-only `q` is therefore empty and returns 400. Inner spaces are kept as typed.
 - Stock management and purchase flows are out of scope for this feature.
 - Search results are always returned in a deterministic order: title ascending (case-insensitive), then id ascending.
 
@@ -119,3 +121,8 @@ A customer wants to find books by typing search terms that match against book ti
 - Q: What sort order should search results use? → A: Sort by title ascending (case-insensitive), then by id ascending as a tie-breaker, so the order is deterministic for tests.
 - Q: Should a book appear more than once if both its title and author match? → A: Each book appears at most once in the results, even if both title and author match the query.
 - Q: How many results are returned, and is there pagination? → A: Search returns at most 10 books, no pagination in this feature. GET /api/books returns all books sorted the same way, no pagination in this feature.
+
+### Change 2026-12-07 (CHG-001)
+
+- Found by testing after implementation: `q=%20%20database%20%20` returned `[]` while `q=database` returned 10 books. The spec had no whitespace rule.
+- Approved change: add FR-SEARCH-06 (trim leading and trailing whitespace) and AC-SEARCH-06. This supersedes the 2026-12-06 answer to Q1 for whitespace-only input: it is now empty after trimming and returns 400.
