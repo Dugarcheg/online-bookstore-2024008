@@ -111,9 +111,15 @@ describe('US3: search', () => {
     expect(new Set(books.map((b) => b.id)).size).toBe(books.length);
   });
 
-  it('Clarification Q1: whitespace-only query is searched as-is and returns 200', async () => {
-    const { status, books } = await search('   ');
-    expect(status).toBe(200);
-    expect(Array.isArray(books)).toBe(true);
+  it('AC-SEARCH-06 (CHG-001): "  database  " returns the same results as "database"', async () => {
+    const plain = await search('database');
+    const padded = await search('  database  ');
+    expect(padded.status).toBe(200);
+    expect(padded.books.length).toBeGreaterThan(0);
+    expect(padded.books).toEqual(plain.books);
+  });
+
+  it('CHG-001: whitespace-only query is empty after trimming and returns HTTP 400', async () => {
+    expect((await get('/api/books/search?q=%20%20%20')).status).toBe(400);
   });
 });

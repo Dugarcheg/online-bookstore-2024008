@@ -21,7 +21,7 @@ export async function selectBookById(db: D1Database, id: number): Promise<Book |
 
 // FR-003/FR-004: LIKE on title or author; SQLite LIKE is case-insensitive for ASCII.
 // FR-012: one row per book, because the query reads a single table with OR.
-// The query string is used as-is (no trimming), see spec Clarifications 2026-12-06.
+// The caller passes an already trimmed query (FR-SEARCH-06, CHG-001).
 export async function searchBooks(db: D1Database, query: string): Promise<BookSummary[]> {
   const pattern = `%${query}%`;
   const { results } = await db

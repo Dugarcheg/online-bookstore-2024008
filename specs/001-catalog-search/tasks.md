@@ -268,5 +268,5 @@ With multiple developers:
 
 - [x] T038 Record CHG-001 in docs/changes.md (reason, impact, new test)
 - [x] T039 Add FR-SEARCH-06 and AC-SEARCH-06 to spec.md; update FR-007, Assumptions and acceptance scenario 5
-- [ ] T040 Add test AC-SEARCH-06 and change the whitespace-only test to expect 400; run and confirm they fail before the fix
-- [ ] T041 Trim `q` in src/routes/books.ts before validation and search; rerun all tests
+- [x] T040 Add test AC-SEARCH-06 and change the whitespace-only test to expect 400; run and confirm they fail before the fix
+- [x] T041 Trim `q` in src/routes/books.ts before validation and search; rerun all tests

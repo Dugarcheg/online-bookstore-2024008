@@ -14,10 +14,11 @@ export async function getBook(env: Env, rawId: string): Promise<Response> {
   return book ? ok(book) : notFound('Book not found');
 }
 
-// AC-SEARCH-05 / FR-007: only a missing q or an exactly empty q is rejected.
+// FR-SEARCH-06 / CHG-001: trim leading and trailing whitespace first.
+// AC-SEARCH-05 / FR-007: a missing q, or a q that is empty after trimming, is rejected.
 export async function search(env: Env, url: URL): Promise<Response> {
-  const q = url.searchParams.get('q');
-  if (q === null || q === '') {
+  const q = (url.searchParams.get('q') ?? '').trim();
+  if (q === '') {
     return badRequest('Query parameter q is required', 'empty_query');
   }
   return ok(await searchBooks(env.DB, q));

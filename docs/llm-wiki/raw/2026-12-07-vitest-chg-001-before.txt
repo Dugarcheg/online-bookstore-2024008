@@ -1,0 +1,59 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/dugar/Projects/online-bookstore-2024008[39m
+
+ [32m✓[39m tests/worker.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m tests/integration/categories.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 14[2mms[22m[39m
+ [31m❯[39m tests/integration/books.test.ts [2m([22m[2m13 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 127[2mms[22m[39m
+     [32m✓[39m GET /api/books returns 200 with all seeded books ordered by title, then id[32m 22[2mms[22m[39m
+     [32m✓[39m GET /api/books/:id returns 200 with full detail[32m 9[2mms[22m[39m
+     [32m✓[39m GET /api/books/999999 returns 404[32m 16[2mms[22m[39m
+     [32m✓[39m GET /api/books/abc returns 400 (id must be a positive integer)[32m 4[2mms[22m[39m
+     [32m✓[39m AC-SEARCH-01: "database" returns books whose title or author matches[32m 6[2mms[22m[39m
+     [32m✓[39m AC-SEARCH-02: "DATABASE" returns the same results as "database"[32m 10[2mms[22m[39m
+     [32m✓[39m AC-SEARCH-03: "unknown-book-xyz" returns [][32m 5[2mms[22m[39m
+     [32m✓[39m AC-SEARCH-04: never more than 10 books (seed has 13 matches for "database")[32m 6[2mms[22m[39m
+     [32m✓[39m AC-SEARCH-05: empty query and missing q return HTTP 400[32m 8[2mms[22m[39m
+     [32m✓[39m FR-011: results are ordered by title (case-insensitive), then id[32m 6[2mms[22m[39m
+     [32m✓[39m FR-012: a book matching both title and author appears once[32m 7[2mms[22m[39m
+[31m     [31m×[31m AC-SEARCH-06 (CHG-001): "  database  " returns the same results as "database"[39m[32m 17[2mms[22m[39m
+[31m     [31m×[31m CHG-001: whitespace-only query is empty after trimming and returns HTTP 400[39m[32m 7[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/books.test.ts[2m > [22mUS3: search[2m > [22mAC-SEARCH-06 (CHG-001): "  database  " returns the same results as "database"
+[31m[1mAssertionError[22m: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/integration/books.test.ts:[2m118:33[22m[39m
+    [90m116|[39m     [35mconst[39m padded [33m=[39m [35mawait[39m [34msearch[39m([32m'  database  '[39m)[33m;[39m
+    [90m117|[39m     [34mexpect[39m(padded[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m118|[39m     [34mexpect[39m(padded[33m.[39mbooks[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m119|[39m     [34mexpect[39m(padded[33m.[39mbooks)[33m.[39m[34mtoEqual[39m(plain[33m.[39mbooks)[33m;[39m
+    [90m120|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/books.test.ts[2m > [22mUS3: search[2m > [22mCHG-001: whitespace-only query is empty after trimming and returns HTTP 400
+[31m[1mAssertionError[22m: expected 200 to be 400 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 400[39m
+[31m+ 200[39m
+
+[36m [2m❯[22m tests/integration/books.test.ts:[2m123:65[22m[39m
+    [90m121|[39m
+    [90m122|[39m   it('CHG-001: whitespace-only query is empty after trimming and retur…
+    [90m123|[39m     expect((await get('/api/books/search?q=%20%20%20')).status).toBe(4…
+    [90m   |[39m                                                                 [31m^[39m
+    [90m124|[39m   })[33m;[39m
+    [90m125|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m14 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 14:16:21
+[2m   Duration [22m 2.06s[2m (transform 264ms, setup 471ms, import 169ms, tests 160ms, environment 0ms)[22m
+
