@@ -1,13 +1,27 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "online-bookstore-starter",
+  "name": "online-bookstore-2024008",
   "main": "src/index.ts",
-  "compatibility_date": "2026-11-19",
+  "compatibility_date": "2025-11-15",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/api"
+    ]
+  },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "bookstore-db",
-      "database_id": "9eb959ed-2983-40a4-96dd-4861092ecdd6"
+      "database_id": "9eb959ed-2983-40a4-96dd-4861092ecdd6",
+      "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "vars": {
+    "WRITES_ENABLED": "false"
+  },
+  "observability": {
+    "enabled": true
+  }
 }

@@ -14,3 +14,20 @@
 - New tests: `AC-SEARCH-06 (CHG-001)` and `CHG-001: whitespace-only query ... returns HTTP 400` in tests/integration/books.test.ts.
 - Approved by: student, 2026-12-07.
 - Status: implemented, see test logs 2026-12-07-vitest-chg-001-before.txt (fails) and 2026-12-07-vitest-chg-001-after.txt (passes).
+
+## CHG-002: Move the project onto the instructor Starter v0.1.0 (2026-12-08)
+
+- Feature: specs/001-catalog-search (contract only) and project structure.
+- Trigger: on 2026-12-08 the instructor sent the React edition of Lab 0 and Session 1 and the official Starter ZIP (`online-bookstore-full-stack-starter.zip`, Starter v0.1.0, Rev. 2). Lab 0 section 13.4 allows Starter-dependent work to be completed late.
+- How: the unchanged Starter is commit "Import instructor Starter v0.1.0" on branch `starter-v0.1.0`; it was merged into this repository with `--allow-unrelated-histories`, so both histories are kept.
+- Changes:
+  - Error body: `{error: "<code>", message}` becomes the Starter envelope `{error: {code, message}}`. Codes: `INVALID_INPUT` (400: bad book id, empty query), `BOOK_NOT_FOUND` (404), `NOT_FOUND` (404: unknown API route), `WRITES_DISABLED` (403), `INTERNAL_ERROR` (500). `contracts/openapi.yaml` ErrorResponse updated. Success bodies (arrays of books and categories, snake_case fields) are unchanged.
+  - `GET /api/health` now runs `SELECT 1` on D1 and returns `{status: "ok", d1: 1}` (Lab 0 requirement). Before: a static `{status, service, phase}`.
+  - Non-GET requests to `/api/*` return 403 `WRITES_DISABLED` while `WRITES_ENABLED` is not `"true"` (Starter write guard). Before: 404.
+  - Non-API paths are served from `public/` (React shell) instead of a plain-text page.
+  - Tests: `@cloudflare/vitest-plugin` removed. Unit and UI tests run in Node/jsdom (`npm run test:unit`, `npm run test:ui`); integration tests call a fresh local Worker over HTTP (`npm run test:integration`). `scripts/test-integration.mjs` now applies `migrations/` and `sql/seed.sql` to that local D1 before the tests.
+  - Tool versions follow the Starter pins (Node 22, wrangler 4.50.0, vitest 3.2.4, React 19.1.1).
+  - Wiki moves from `docs/llm-wiki/` to `wiki/` (Starter layout). Older entries in this file and in docs/ai-prompt-log.md keep their original paths; `docs/llm-wiki/raw/X` is now `wiki/raw/X`.
+- Impact on ACs: AC-SEARCH-01..06 unchanged; only the error body shape in the AC-SEARCH-05 and 404 tests changed.
+- Approved by: student, pending (proposed 2026-12-08).
+- Status: implemented on branch `feature/starter-migration`; evidence to be recorded from the student's machine.

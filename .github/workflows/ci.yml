@@ -1,23 +1,19 @@
 name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-
+on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Install Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
-        run: npm install
-      - name: Type-check Worker
-        run: npm run typecheck
-      - name: Run Worker tests
-        run: npm test
+      - name: Require committed lockfile
+        run: test -f package-lock.json
+      - run: npm ci
+      - run: npm run generate-types
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run test

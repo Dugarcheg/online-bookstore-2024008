@@ -1,6 +1,9 @@
 // specs/001-catalog-search: tasks T012, T018-T019, T022-T029.
 import { describe, expect, it } from 'vitest';
-import { exports } from 'cloudflare:workers';
+
+// Runs over HTTP against the isolated local Worker started by scripts/test-integration.mjs (CHG-002).
+const base = process.env.TEST_BASE_URL;
+if (!base) throw new Error('Run npm run test:integration (isolated local Worker).');
 
 type BookSummary = {
   id: number;
@@ -12,7 +15,7 @@ type BookSummary = {
 };
 
 async function get(path: string): Promise<Response> {
-  return exports.default.fetch(`https://example.test${path}`);
+  return fetch(`${base}${path}`);
 }
 
 async function search(q: string): Promise<{ status: number; books: BookSummary[] }> {
@@ -56,7 +59,7 @@ describe('US2: book detail (T018, T019)', () => {
   it('GET /api/books/999999 returns 404', async () => {
     const response = await get('/api/books/999999');
     expect(response.status).toBe(404);
-    expect(await response.json()).toMatchObject({ error: 'not_found' });
+    expect(await response.json()).toMatchObject({ error: { code: 'BOOK_NOT_FOUND' } });
   });
 
   it('GET /api/books/abc returns 400 (id must be a positive integer)', async () => {
