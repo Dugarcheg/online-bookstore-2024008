@@ -1,7 +1,23 @@
-# Online Bookstore project wiki
-- [[WIKI-RULES]]
-- [[design-decisions]]
-- [[test-results-and-lessons]]
-- [[log]]
+# Online Bookstore Wiki: Index
 
-No executed student evidence has been ingested yet.
+First ingest: 2026-12-07 (Lab 1 Step 9). Rules: WIKI-RULES.md.
+
+| Page | Summary |
+|---|---|
+| [design-decisions.md](design-decisions.md) | Six-table schema, constraints, catalog/search API rules, CHG-001, extension ERD draft |
+| [test-results-and-lessons.md](test-results-and-lessons.md) | Real test runs (15/15, then 2 failed, then 16/16), the whitespace defect and lessons |
+| [WIKI-RULES.md](WIKI-RULES.md) | Wiki rules from the instructor Starter (replace the earlier Lab 0 text) |
+| [log.md](log.md) | Append-only history of wiki operations |
+
+## Sources ingested
+
+| Source | What it is |
+|---|---|
+| raw/proposal.md | One-page proposal, extension "University Textbook Store" |
+| raw/2026-12-07-spec-001-catalog-search.md | Snapshot of specs/001-catalog-search/spec.md after CHG-001 |
+| raw/2026-12-07-spec-004-draft.md | Snapshot of the extension spec draft |
+| raw/2026-12-07-migration-0001-local.txt | Output of `wrangler d1 migrations apply bookstore-db --local` |
+| raw/2026-12-07-vitest-catalog-search.txt | First full test run after implementation |
+| raw/2026-12-07-curl-catalog-search.txt | Manual curl checks against `wrangler dev` |
+| raw/2026-12-07-vitest-chg-001-before.txt | Test run with the new CHG-001 tests, before the fix |
+| raw/2026-12-07-vitest-chg-001-after.txt | Test run after the CHG-001 fix |

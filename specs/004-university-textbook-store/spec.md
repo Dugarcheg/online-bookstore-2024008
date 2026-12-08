@@ -3,7 +3,7 @@
 **Feature Branch**: `004-university-textbook-store`
 **Created**: 2026-12-07
 **Status**: Draft (Lab 1 Step 8: spec and draft ERD only, nothing implemented)
-**Input**: docs/llm-wiki/raw/proposal.md (Lab 0 Step 11)
+**Input**: wiki/raw/proposal.md (moved from docs/llm-wiki/raw/ by CHG-002) (Lab 0 Step 11)
 
 ## Problem and Users
 
