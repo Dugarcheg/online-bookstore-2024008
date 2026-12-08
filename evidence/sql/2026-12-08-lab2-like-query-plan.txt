@@ -1,0 +1,94 @@
+]633;E;npx wrangler d1 execute bookstore-db --local --command "SELECT id,title FROM books WHERE title LIKE '%database%'\x3b";79022553-9ec3-421b-b357-8248b7e4f378]633;C
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "title": "Database Basics"
+      },
+      {
+        "id": 2,
+        "title": "Advanced Database Systems"
+      },
+      {
+        "id": 3,
+        "title": "Relational Database Design"
+      },
+      {
+        "id": 4,
+        "title": "database tuning handbook"
+      },
+      {
+        "id": 5,
+        "title": "Distributed Database Patterns"
+      },
+      {
+        "id": 6,
+        "title": "Database Security in Practice"
+      },
+      {
+        "id": 7,
+        "title": "SQL for Database Beginners"
+      },
+      {
+        "id": 8,
+        "title": "NoSQL vs Relational Database"
+      },
+      {
+        "id": 9,
+        "title": "Graph Database Modeling"
+      },
+      {
+        "id": 10,
+        "title": "Database Migrations at Scale"
+      },
+      {
+        "id": 12,
+        "title": "Database Recipes"
+      },
+      {
+        "id": 13,
+        "title": "Time-Series Database Guide"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 2,
+        "parent": 0,
+        "notused": 216,
+        "detail": "SCAN books"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]

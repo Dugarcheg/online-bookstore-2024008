@@ -1,0 +1,17 @@
+
+> online-bookstore-capstone@0.1.0 test:ui
+> vitest run --config vitest.config.ts --project ui
+
+
+ RUN  v3.2.4 /home/dugar/Projects/online-bookstore-2024008
+
+ ✓ |ui| tests/ui/OrderReceipt.test.tsx (1 test) 192ms
+ ✓ |ui| tests/ui/KeywordSearch.test.tsx (3 tests) 334ms
+ ✓ |ui| tests/ui/PurchaseForm.test.tsx (7 tests) 637ms
+ ✓ |ui| tests/ui/app.test.tsx (10 tests) 1024ms
+
+ Test Files  4 passed (4)
+      Tests  21 passed (21)
+   Start at  17:04:06
+   Duration  3.89s (transform 438ms, setup 1.77s, collect 688ms, tests 2.19s, environment 5.19s, prepare 923ms)
+

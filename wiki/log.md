@@ -13,3 +13,11 @@
 - Moved: docs/llm-wiki/wiki/*.md → wiki/, docs/llm-wiki/raw/* → wiki/raw/ (file contents unchanged). Links of the form raw/<file> stay valid.
 - Replaced: docs/llm-wiki/WIKI-RULES.md by the Starter's wiki/WIKI-RULES.md.
 - Not changed: raw files, specs, code.
+
+## 2026-12-08 ingest #2 (Session 2, Lab 2 Step 15)
+- Read: specs/002-purchase/spec.md, data-model.md, docs/changes.md (CHG-004), evidence/sql/2026-12-08-lab2-*.txt, evidence/tests/2026-12-08-lab2-*.txt, evidence/browser/lab2-*.png.
+- Created: database-transactions.md, concurrency-control.md, idempotency.md, fts5-search.md, transactional-outbox.md, react-purchase-flow.md.
+- Updated: index.md, design-decisions.md (Atomic Book Purchase, CHG-004, migrations), test-results-and-lessons.md (Session 2 runs).
+- Not changed: raw/, specs/, src/, migrations/, tests/, evidence/.
+- Performed by: Claude (claude.ai), reviewed by the student before commit; the OpenClaw lint run (Step 15.5) is separate.
+- Not verified by a log file: typecheck and build exit codes (terminal only).

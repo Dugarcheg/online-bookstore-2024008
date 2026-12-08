@@ -1,0 +1,80 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "type": "table",
+        "name": "books_fts"
+      },
+      {
+        "type": "table",
+        "name": "books_fts_config"
+      },
+      {
+        "type": "table",
+        "name": "books_fts_data"
+      },
+      {
+        "type": "table",
+        "name": "books_fts_docsize"
+      },
+      {
+        "type": "table",
+        "name": "books_fts_idx"
+      },
+      {
+        "type": "table",
+        "name": "order_events"
+      },
+      {
+        "type": "trigger",
+        "name": "books_fts_ad"
+      },
+      {
+        "type": "trigger",
+        "name": "books_fts_ai"
+      },
+      {
+        "type": "trigger",
+        "name": "books_fts_au"
+      },
+      {
+        "type": "trigger",
+        "name": "books_int_ai"
+      },
+      {
+        "type": "trigger",
+        "name": "books_int_au"
+      },
+      {
+        "type": "trigger",
+        "name": "order_items_int_ai"
+      },
+      {
+        "type": "trigger",
+        "name": "order_items_int_au"
+      },
+      {
+        "type": "trigger",
+        "name": "orders_int_ai"
+      },
+      {
+        "type": "trigger",
+        "name": "orders_int_au"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]

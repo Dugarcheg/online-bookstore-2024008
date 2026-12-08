@@ -1,0 +1,181 @@
+]633;E;npx wrangler d1 execute bookstore-db --local --command "SELECT rowid,title,author FROM books_fts WHERE books_fts MATCH 'database' LIMIT 5\x3b";79022553-9ec3-421b-b357-8248b7e4f378]633;C
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "rowid": 1,
+        "title": "Database Basics",
+        "author": "Anna Lee"
+      },
+      {
+        "rowid": 2,
+        "title": "Advanced Database Systems",
+        "author": "Brian Kim"
+      },
+      {
+        "rowid": 3,
+        "title": "Relational Database Design",
+        "author": "Carla Diaz"
+      },
+      {
+        "rowid": 4,
+        "title": "database tuning handbook",
+        "author": "Dmitri Ivanov"
+      },
+      {
+        "rowid": 5,
+        "title": "Distributed Database Patterns",
+        "author": "Elena Petrova"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 2
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 12,
+        "title": "Database Recipes",
+        "price_cents": 3100,
+        "stock": 15
+      },
+      {
+        "id": 1,
+        "title": "Database Basics",
+        "price_cents": 3500,
+        "stock": 12
+      },
+      {
+        "id": 2,
+        "title": "Advanced Database Systems",
+        "price_cents": 5900,
+        "stock": 5
+      },
+      {
+        "id": 3,
+        "title": "Relational Database Design",
+        "price_cents": 4200,
+        "stock": 8
+      },
+      {
+        "id": 4,
+        "title": "database tuning handbook",
+        "price_cents": 3900,
+        "stock": 0
+      },
+      {
+        "id": 5,
+        "title": "Distributed Database Patterns",
+        "price_cents": 6100,
+        "stock": 3
+      },
+      {
+        "id": 9,
+        "title": "Graph Database Modeling",
+        "price_cents": 4700,
+        "stock": 6
+      },
+      {
+        "id": 6,
+        "title": "Database Security in Practice",
+        "price_cents": 4500,
+        "stock": 7
+      },
+      {
+        "id": 7,
+        "title": "SQL for Database Beginners",
+        "price_cents": 2900,
+        "stock": 20
+      },
+      {
+        "id": 8,
+        "title": "NoSQL vs Relational Database",
+        "price_cents": 3300,
+        "stock": 4
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "books": 17,
+        "indexed": 17
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "event_type": "created",
+        "unpublished": 1
+      },
+      {
+        "id": 2,
+        "order_id": 1,
+        "event_type": "paid",
+        "unpublished": 1
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]

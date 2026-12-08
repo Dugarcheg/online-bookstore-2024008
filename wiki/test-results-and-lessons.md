@@ -45,3 +45,23 @@ Source: raw/2026-12-07-curl-catalog-search.txt.
 
 - T013 (empty catalog returns `[]`) is not implemented: the test database always contains the seed.
 - No tests yet for orders, purchases or the extension.
+
+## Session 2 runs (student machine, 2026-12-08, commit 848c776)
+
+| What | Result | Source |
+|---|---|---|
+| typecheck, build | exit 0 | terminal (Step 16 commands) |
+| test:unit | 1 passed (1) | evidence/tests/2026-12-08-lab2-unit.txt |
+| test:ui | 21 passed (21) | evidence/tests/2026-12-08-lab2-ui.txt |
+| test:integration | 10 files, 56 passed (56) | evidence/tests/2026-12-08-lab2-integration.txt |
+| 20 concurrency trials | 20/20 PASS | evidence/tests/2026-12-08-lab2-concurrency.txt |
+| Negative controls | A overselling 20; B partial 20; C correct 20 | evidence/tests/2026-12-08-lab2-negative-control.txt |
+| Local migrations 0002/0003 | applied; 17 of 17 books indexed | evidence/sql/2026-12-08-lab2-fts-backfill.txt |
+| Browser + SQL Step 9.4 | order 3 receipt = SQL JOIN | evidence/browser/lab2-*.png, evidence/sql/2026-12-08-lab2-purchase-verification.txt |
+
+## Session 2 defects and lessons
+- D1 LIKE pattern limit (50 bytes): a long search returned 500. Found only because a boundary test was written; fixed through CHG-004 (spec first).
+- The main agent's Step 2 report: two findings were false (branch, "placeholder" D1 ID). The "file-handle bug" was first judged false (it passed on Node 22) but later reproduced on Node 22 as an intermittent wrangler 4.50.0 `d1 execute --file` error. Lesson: one passing run does not disprove an intermittent failure; check reports against real commands, repeatedly.
+- Fix: SQL files are passed with `--command=<sql>` in the test runner and tests.
+- `wrangler d1 execute --json` prints NULL as "null"; compare with `IS NULL` in SQL.
+- A green HTTP response is not proof: every integration test reads D1 directly. See [[concurrency-control]], [[database-transactions]].

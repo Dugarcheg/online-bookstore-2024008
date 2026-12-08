@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": ["node"]
+  },
+  "include": [
+    "concurrency/negative-control.test.ts",
+    "concurrency/unsafe-purchase.ts",
+    "../worker-configuration.d.ts"
+  ]
+}

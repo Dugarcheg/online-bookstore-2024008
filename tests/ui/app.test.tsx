@@ -98,3 +98,57 @@ describe('AC-UI-03: detail, empty and error states', () => {
     expect(paths(m)).toContain('/api/books/7');
   });
 });
+
+// specs/002-purchase: AC-FTS-01 (UI part), AC-UI-04, FR-UI-04, FR-UI-06.
+describe('Session 2: search mode and purchase in the App', () => {
+  it('full-text mode sends mode=fts and renders the Worker results', async () => {
+    const m = mockApi({
+      '/api/books': () => ok([row(1, 'A Book')]),
+      '/api/books/search?q=database%20design&mode=fts': () => ok([row(3, 'Relational Database Design')]),
+    });
+    render(<App />);
+    await screen.findByText('A Book');
+    fireEvent.change(screen.getByLabelText('Search by title or author'), {target: {value: 'database design'}});
+    fireEvent.change(screen.getByLabelText('Search mode'), {target: {value: 'fts'}});
+    fireEvent.click(screen.getByRole('button', {name: 'Search'}));
+    expect(await screen.findByText('1 book found')).toBeInTheDocument();
+    expect(paths(m)).toContain('/api/books/search?q=database%20design&mode=fts');
+  });
+
+  it('after a purchase shows the receipt and re-reads the book and the list from the API', async () => {
+    let stock = 5;
+    const m = mockApi({
+      '/api/books': () => ok([row(1, 'A Book', stock)]),
+      '/api/books/1': () => ok(row(1, 'A Book', stock)),
+      '/api/orders': () => { stock -= 2; return Promise.resolve(new Response(JSON.stringify(
+        {orderId: 9, bookId: 1, qty: 2, unitPriceCents: 3901, totalCents: 7802}), {status: 201})); },
+    });
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', {name: 'View details: A Book'}));
+    const detail = await screen.findByRole('region', {name: 'Book details'});
+    expect(await within(detail).findByText('Stock: 5')).toBeInTheDocument();
+    fireEvent.change(within(detail).getByLabelText('Quantity'), {target: {value: '2'}});
+    fireEvent.click(within(detail).getByRole('button', {name: 'Buy Now'}));
+    expect(await within(detail).findByRole('region', {name: 'Order receipt'})).toHaveTextContent('Total: $78.02');
+    expect(await within(detail).findByText('Stock: 3')).toBeInTheDocument();
+    expect(await screen.findByText('In stock: 3')).toBeInTheDocument();
+    expect(paths(m).filter(p => p === '/api/books')).toHaveLength(2);
+    expect(paths(m).filter(p => p === '/api/books/1')).toHaveLength(2);
+  });
+
+  it('locks navigation while a purchase result is uncertain', async () => {
+    mockApi({
+      '/api/books': () => ok([row(1, 'A Book'), row(2, 'B Book')]),
+      '/api/books/1': () => ok(row(1, 'A Book')),
+      '/api/orders': () => Promise.reject(new TypeError('Failed to fetch')),
+    });
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', {name: 'View details: A Book'}));
+    const detail = await screen.findByRole('region', {name: 'Book details'});
+    fireEvent.click(await within(detail).findByRole('button', {name: 'Buy Now'}));
+    expect(await within(detail).findByRole('button', {name: 'Retry Same Purchase'})).toBeEnabled();
+    expect(screen.getByRole('button', {name: 'View details: B Book'})).toBeDisabled();
+    expect(screen.getByRole('button', {name: 'Close details'})).toBeDisabled();
+    expect(screen.getByLabelText('Search by title or author')).toBeDisabled();
+  });
+});

@@ -1,0 +1,56 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "name": "_cf_METADATA",
+        "sql": "CREATE TABLE _cf_METADATA (\n        key INTEGER PRIMARY KEY,\n        value BLOB\n      )"
+      },
+      {
+        "name": "books",
+        "sql": "CREATE TABLE books (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE RESTRICT,\n  title TEXT NOT NULL,\n  author TEXT NOT NULL,\n  description TEXT,\n  isbn TEXT UNIQUE,\n  price_cents INTEGER NOT NULL CHECK (price_cents >= 0),\n  stock INTEGER NOT NULL CHECK (stock >= 0),\n  published_date TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now'))\n)"
+      },
+      {
+        "name": "categories",
+        "sql": "CREATE TABLE categories (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL UNIQUE,\n  description TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now'))\n)"
+      },
+      {
+        "name": "customers",
+        "sql": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  email TEXT NOT NULL UNIQUE,\n  name TEXT NOT NULL,\n  created_at TEXT NOT NULL DEFAULT (datetime('now'))\n)"
+      },
+      {
+        "name": "d1_migrations",
+        "sql": "CREATE TABLE \"d1_migrations\"(\n\t\tid         INTEGER PRIMARY KEY AUTOINCREMENT,\n\t\tname       TEXT UNIQUE,\n\t\tapplied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL\n)"
+      },
+      {
+        "name": "order_events",
+        "sql": "CREATE TABLE order_events (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,\n  event_type TEXT NOT NULL CHECK (event_type IN ('created', 'paid', 'shipped', 'cancelled', 'refunded', 'stock_reserved', 'stock_released')),\n  payload TEXT,\n  created_at TEXT NOT NULL DEFAULT (datetime('now'))\n)"
+      },
+      {
+        "name": "order_items",
+        "sql": "CREATE TABLE order_items (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,\n  book_id INTEGER NOT NULL REFERENCES books(id) ON DELETE RESTRICT,\n  quantity INTEGER NOT NULL CHECK (quantity > 0),\n  unit_price_cents INTEGER NOT NULL CHECK (unit_price_cents >= 0),\n  UNIQUE (order_id, book_id)\n)"
+      },
+      {
+        "name": "orders",
+        "sql": "CREATE TABLE orders (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE RESTRICT,\n  total_cents INTEGER NOT NULL CHECK (total_cents >= 0),\n  status TEXT NOT NULL CHECK (status IN ('pending', 'paid', 'shipped', 'cancelled', 'refunded')),\n  request_key TEXT NOT NULL UNIQUE,\n  created_at TEXT NOT NULL DEFAULT (datetime('now')),\n  updated_at TEXT NOT NULL DEFAULT (datetime('now'))\n)"
+      },
+      {
+        "name": "sqlite_sequence",
+        "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]

@@ -1,0 +1,473 @@
+
+> online-bookstore-capstone@0.1.0 test:integration
+> npm run build && node scripts/test-integration.mjs
+
+
+> online-bookstore-capstone@0.1.0 build
+> esbuild client/main.tsx --bundle --jsx=automatic --minify --outfile=public/assets/app.js
+
+
+  public/assets/app.js  191.8kb
+
+⚡ Done in 102ms
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌──────────────────┐
+│ name             │
+├──────────────────┤
+│ 0001_initial.sql │
+├──────────────────┤
+│ 0002_fts.sql     │
+├──────────────────┤
+│ 0003_outbox.sql  │
+└──────────────────┘
+? About to apply 3 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 11 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ 🕒️    │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ 🕒️    │
+└──────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ ✅     │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ 🕒️    │
+└──────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 13 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ ✅     │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ ✅     │
+└──────────────────┴────────┘
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 2
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Your Worker has access to the following bindings:
+Binding                                  Resource                  Mode
+env.DB (bookstore-test)                  D1 Database               local
+env.ASSETS                               Assets                    local
+env.WRITES_ENABLED ("false")             Environment Variable      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:46549
+[wrangler:info] GET /api/health 200 OK (791ms)
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌──────────────────┐
+│ name             │
+├──────────────────┤
+│ 0001_initial.sql │
+├──────────────────┤
+│ 0002_fts.sql     │
+├──────────────────┤
+│ 0003_outbox.sql  │
+└──────────────────┘
+? About to apply 3 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-writes/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 11 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ 🕒️    │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ 🕒️    │
+└──────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-writes/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ ✅     │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ 🕒️    │
+└──────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-writes/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 13 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ ✅     │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ ✅     │
+└──────────────────┴────────┘
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-writes/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 2
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Your Worker has access to the following bindings:
+Binding                                  Resource                  Mode
+env.DB (bookstore-test)                  D1 Database               local
+env.ASSETS                               Assets                    local
+env.WRITES_ENABLED ("(hidden)")          Environment Variable      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:34611
+[wrangler:info] GET /api/health 200 OK (257ms)
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90m/home/dugar/Projects/online-bookstore-2024008[39m
+
+[wrangler:info] POST /api/orders 201 Created (40ms)
+[wrangler:info] POST /api/orders 409 Conflict (68ms)
+[wrangler:info] POST /api/orders 409 Conflict (64ms)
+[wrangler:info] POST /api/orders 400 Bad Request (5ms)
+[wrangler:info] POST /api/orders 400 Bad Request (4ms)
+[wrangler:info] POST /api/orders 400 Bad Request (4ms)
+[wrangler:info] POST /api/orders 400 Bad Request (4ms)
+[wrangler:info] POST /api/orders 400 Bad Request (5ms)
+[wrangler:info] POST /api/orders 400 Bad Request (4ms)
+[wrangler:info] POST /api/orders 400 Bad Request (3ms)
+[wrangler:info] POST /api/orders 400 Bad Request (4ms)
+[wrangler:info] POST /api/orders 400 Bad Request (5ms)
+[wrangler:info] POST /api/orders 400 Bad Request (5ms)
+[wrangler:info] POST /api/orders 400 Bad Request (4ms)
+[wrangler:info] POST /api/orders 400 Bad Request (5ms)
+[wrangler:info] POST /api/orders 400 Bad Request (3ms)
+[wrangler:info] POST /api/orders 404 Not Found (82ms)
+[wrangler:info] POST /api/orders 404 Not Found (55ms)
+[wrangler:info] POST /api/orders 201 Created (32ms)
+[wrangler:info] POST /api/orders 201 Created (30ms)
+[wrangler:info] POST /api/orders 409 Conflict (50ms)
+[wrangler:info] POST /api/orders 409 Conflict (47ms)
+[wrangler:info] POST /api/orders 409 Conflict (57ms)
+[wrangler:info] POST /api/orders 409 Conflict (53ms)
+[wrangler:info] POST /api/orders 400 Bad Request (4ms)
+[wrangler:info] POST /api/orders 404 Not Found (35ms)
+[wrangler:info] GET /api/unknown 404 Not Found (5ms)
+[wrangler:info] PUT /api/orders 404 Not Found (5ms)
+[wrangler:info] POST /api/orders 201 Created (33ms)
+[wrangler:info] POST /api/orders 200 OK (13ms)
+ [32m✓[39m tests/integration/purchase.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 65782[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-01 / AC-ORDER-01: stock 5, buy 1 -> 201, stock 4, one order and one item [33m 7471[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-02 / AC-ORDER-02: stock 0 -> 409 INSUFFICIENT_STOCK, no order [33m 3763[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-03 / AC-ORDER-06: stock 1, buy 2 -> 409, stock stays 1, no partial rows [33m 3386[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-04 qty 0 / AC-ORDER-07: 400 INVALID_INPUT without mutation [33m 2987[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-05 qty -1 / AC-ORDER-07: 400 INVALID_INPUT without mutation [33m 3019[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-06 qty 1.5 / AC-ORDER-07: 400 INVALID_INPUT without mutation [33m 2994[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mqty as string / AC-ORDER-07: 400 INVALID_INPUT without mutation [33m 3787[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mmissing qty / AC-ORDER-07: 400 INVALID_INPUT without mutation [33m 3298[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mcustomerId 0 / AC-ORDER-07: 400 INVALID_INPUT without mutation [33m 3226[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mbookId string / AC-ORDER-07: 400 INVALID_INPUT without mutation [33m 3300[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mempty request key / AC-ORDER-07: 400 INVALID_INPUT without mutation [33m 2909[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mkey with spaces / AC-ORDER-07: 400 INVALID_INPUT without mutation [33m 2859[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mkey of 129 characters / AC-ORDER-07: 400 INVALID_INPUT without mutation [33m 2972[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-07 / AC-ORDER-07: unknown customer -> 404 CUSTOMER_NOT_FOUND, no mutation [33m 3032[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-08 / AC-ORDER-07: unknown book -> 404 BOOK_NOT_FOUND, no order [33m 2953[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-12 / AC-ORDER-05: each successful order has exactly one order.created outbox event [33m 4410[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-13 / AC-ORDER-06: rejected purchases leave no order, item or event rows [33m 3114[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-15 / AC-ORDER-09: every non-2xx response uses the error envelope without internals [33m 1550[2mms[22m[39m
+   [33m[2m✓[22m[39m Atomic purchase[2m > [22mTC-16: receipt keeps the purchase-time price after the catalog price changes [33m 4718[2mms[22m[39m
+[90mstdout[2m | tests/concurrency/negative-control.test.ts[2m > [22m[2mNegative controls: 20 independent trials per experiment[2m > [22m[2mA. unsafe purchase without CHECK: the concurrency check detects overselling
+[22m[39mA. Unsafe - without CHECK { overselling: [33m20[39m, partial: [33m0[39m, correct: [33m0[39m }
+
+[90mstdout[2m | tests/concurrency/negative-control.test.ts[2m > [22m[2mNegative controls: 20 independent trials per experiment[2m > [22m[2mB. unsafe purchase with CHECK: no negative stock, but partial orders are possible
+[22m[39mB. Unsafe - with CHECK { overselling: [33m0[39m, partial: [33m20[39m, correct: [33m0[39m }
+
+[90mstdout[2m | tests/concurrency/negative-control.test.ts[2m > [22m[2mNegative controls: 20 independent trials per experiment[2m > [22m[2mC. CHECK + atomic batch (real createPurchase): no overselling, no partial writes
+[22m[39mC. Safe - CHECK + Batch { overselling: [33m0[39m, partial: [33m0[39m, correct: [33m20[39m }
+┌─────────┬─────────────┬─────────┬─────────┐
+│ (index) │ overselling │ partial │ correct │
+├─────────┼─────────────┼─────────┼─────────┤
+│ A       │ [33m20[39m          │ [33m0[39m       │ [33m0[39m       │
+│ B       │ [33m0[39m           │ [33m20[39m      │ [33m0[39m       │
+│ C       │ [33m0[39m           │ [33m0[39m       │ [33m20[39m      │
+└─────────┴─────────────┴─────────┴─────────┘
+
+ [32m✓[39m tests/concurrency/negative-control.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 29521[2mms[22m[39m
+   [33m[2m✓[22m[39m Negative controls: 20 independent trials per experiment[2m > [22mA. unsafe purchase without CHECK: the concurrency check detects overselling [33m 6989[2mms[22m[39m
+   [33m[2m✓[22m[39m Negative controls: 20 independent trials per experiment[2m > [22mB. unsafe purchase with CHECK: no negative stock, but partial orders are possible [33m 12333[2mms[22m[39m
+   [33m[2m✓[22m[39m Negative controls: 20 independent trials per experiment[2m > [22mC. CHECK + atomic batch (real createPurchase): no overselling, no partial writes [33m 10178[2mms[22m[39m
+[wrangler:info] POST /api/orders 201 Created (33ms)
+[wrangler:info] POST /api/orders 200 OK (14ms)
+[wrangler:info] POST /api/orders 201 Created (31ms)
+[wrangler:info] POST /api/orders 409 Conflict (12ms)
+[wrangler:info] POST /api/orders 201 Created (52ms)
+[wrangler:info] POST /api/orders 409 Conflict (14ms)
+[wrangler:info] POST /api/orders 201 Created (32ms)
+[wrangler:info] POST /api/orders 409 Conflict (14ms)
+[wrangler:info] POST /api/orders 201 Created (32ms)
+[wrangler:info] POST /api/orders 200 OK (74ms)
+[wrangler:info] POST /api/orders 200 OK (72ms)
+[wrangler:info] POST /api/orders 200 OK (72ms)
+[wrangler:info] POST /api/orders 200 OK (73ms)
+ [32m✓[39m tests/integration/idempotency.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 25451[2mms[22m[39m
+   [33m[2m✓[22m[39m Idempotent purchase (UNIQUE request_key)[2m > [22mTC-09: same key and payload -> 201 then 200 with the same receipt, stock decreases once [33m 3547[2mms[22m[39m
+   [33m[2m✓[22m[39m Idempotent purchase (UNIQUE request_key)[2m > [22mTC-10 different quantity -> 409 IDEMPOTENCY_CONFLICT, no second order [33m 6160[2mms[22m[39m
+   [33m[2m✓[22m[39m Idempotent purchase (UNIQUE request_key)[2m > [22mTC-11 different customer -> 409 IDEMPOTENCY_CONFLICT, no second order [33m 6350[2mms[22m[39m
+   [33m[2m✓[22m[39m Idempotent purchase (UNIQUE request_key)[2m > [22mTC-11 different book -> 409 IDEMPOTENCY_CONFLICT, no second order [33m 6246[2mms[22m[39m
+   [33m[2m✓[22m[39m Idempotent purchase (UNIQUE request_key)[2m > [22msimultaneous retries with the same key create exactly one order [33m 3144[2mms[22m[39m
+[wrangler:info] GET /api/books/search 200 OK (24ms)
+[wrangler:info] GET /api/books/search 200 OK (13ms)
+[wrangler:info] GET /api/books/search 200 OK (13ms)
+[wrangler:info] GET /api/books/search 200 OK (15ms)
+[wrangler:info] GET /api/books/search 200 OK (16ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (4ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (4ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (4ms)
+[wrangler:info] GET /api/books/search 200 OK (15ms)
+[wrangler:info] GET /api/books/search 200 OK (12ms)
+[wrangler:info] GET /api/books/search 200 OK (13ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (3ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (5ms)
+[wrangler:info] GET /api/books/search 200 OK (3ms)
+[wrangler:info] GET /api/books/search 200 OK (3ms)
+[wrangler:info] GET /api/books/search 200 OK (14ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (3ms)
+[wrangler:info] GET /api/books/search 200 OK (22ms)
+[wrangler:info] POST /api/orders 201 Created (44ms)
+[wrangler:info] GET /api/books/search 200 OK (17ms)
+[wrangler:info] GET /api/books/search 200 OK (14ms)
+ [32m✓[39m tests/integration/fts.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 18024[2mms[22m[39m
+   [33m[2m✓[22m[39m FTS5 search API[2m > [22mAC-FTS-01: mode=fts returns at most 10 books ranked by bm25, with price and stock from books [33m 1779[2mms[22m[39m
+   [33m[2m✓[22m[39m TC-17 / AC-FTS-02: FTS5 index follows books[2m > [22mevery seeded book is in the index (count and a lowercase title) [33m 4798[2mms[22m[39m
+   [33m[2m✓[22m[39m TC-17 / AC-FTS-02: FTS5 index follows books[2m > [22mINSERT, UPDATE, DELETE keep the index in sync; stock comes from books [33m 11235[2mms[22m[39m
+ [32m✓[39m tests/integration/fts-backfill.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 7854[2mms[22m[39m
+   [33m[2m✓[22m[39m books that existed before 0002_fts.sql are found after the migration (rebuild backfill) [33m 7844[2mms[22m[39m
+[wrangler:info] POST /api/orders 201 Created (41ms)
+[wrangler:info] POST /api/orders 409 Conflict (88ms)
+[wrangler:info] POST /api/orders 201 Created (31ms)
+[wrangler:info] POST /api/orders 409 Conflict (79ms)
+[wrangler:info] POST /api/orders 201 Created (34ms)
+[wrangler:info] POST /api/orders 409 Conflict (84ms)
+[wrangler:info] POST /api/orders 201 Created (35ms)
+[wrangler:info] POST /api/orders 409 Conflict (91ms)
+[wrangler:info] POST /api/orders 201 Created (38ms)
+[wrangler:info] POST /api/orders 409 Conflict (93ms)
+[wrangler:info] POST /api/orders 201 Created (29ms)
+[wrangler:info] POST /api/orders 409 Conflict (77ms)
+[wrangler:info] POST /api/orders 201 Created (31ms)
+[wrangler:info] POST /api/orders 409 Conflict (76ms)
+[wrangler:info] POST /api/orders 201 Created (35ms)
+[wrangler:info] POST /api/orders 409 Conflict (77ms)
+[wrangler:info] POST /api/orders 201 Created (32ms)
+[wrangler:info] POST /api/orders 409 Conflict (84ms)
+[wrangler:info] POST /api/orders 201 Created (30ms)
+[wrangler:info] POST /api/orders 409 Conflict (74ms)
+[wrangler:info] POST /api/orders 201 Created (30ms)
+[wrangler:info] POST /api/orders 409 Conflict (76ms)
+[wrangler:info] POST /api/orders 201 Created (29ms)
+[wrangler:info] POST /api/orders 409 Conflict (73ms)
+[wrangler:info] POST /api/orders 201 Created (31ms)
+[wrangler:info] POST /api/orders 409 Conflict (73ms)
+[wrangler:info] POST /api/orders 201 Created (29ms)
+[wrangler:info] POST /api/orders 409 Conflict (73ms)
+[wrangler:info] POST /api/orders 201 Created (36ms)
+[wrangler:info] POST /api/orders 409 Conflict (83ms)
+[wrangler:info] POST /api/orders 201 Created (31ms)
+[wrangler:info] POST /api/orders 409 Conflict (79ms)
+[wrangler:info] POST /api/orders 201 Created (34ms)
+[wrangler:info] POST /api/orders 409 Conflict (84ms)
+[wrangler:info] POST /api/orders 201 Created (34ms)
+[wrangler:info] POST /api/orders 409 Conflict (89ms)
+[wrangler:info] POST /api/orders 201 Created (37ms)
+[wrangler:info] POST /api/orders 409 Conflict (87ms)
+[wrangler:info] POST /api/orders 201 Created (38ms)
+[wrangler:info] POST /api/orders 409 Conflict (90ms)
+[90mstdout[2m | tests/concurrency/purchase-concurrency.test.ts[2m > [22m[2mprevents overselling in 20 independent trials (stock 1, two buyers)
+[22m[39mTrial 1: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 2: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 3: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 4: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 5: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 6: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 7: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 8: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 9: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 10: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 11: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 12: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 13: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 14: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 15: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 16: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 17: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 18: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 19: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 20: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+
+ [32m✓[39m tests/concurrency/purchase-concurrency.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 5203[2mms[22m[39m
+   [33m[2m✓[22m[39m prevents overselling in 20 independent trials (stock 1, two buyers) [33m 5201[2mms[22m[39m
+[wrangler:info] POST /api/orders 403 Forbidden (4ms)
+ [32m✓[39m tests/integration/write-guard.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 4439[2mms[22m[39m
+   [33m[2m✓[22m[39m Write guard[2m > [22mTC-14: WRITES_ENABLED=false -> 403 WRITES_DISABLED and no mutation [33m 4436[2mms[22m[39m
+[wrangler:info] GET /api/books 200 OK (19ms)
+[wrangler:info] GET /api/books/1 200 OK (21ms)
+[wrangler:info] GET /api/books/999999 404 Not Found (27ms)
+[wrangler:info] GET /api/books/abc 400 Bad Request (4ms)
+[wrangler:info] GET /api/books/search 200 OK (20ms)
+[wrangler:info] GET /api/books/search 200 OK (23ms)
+[wrangler:info] GET /api/books/search 200 OK (22ms)
+[wrangler:info] GET /api/books/search 200 OK (22ms)
+[wrangler:info] GET /api/books/search 200 OK (22ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (8ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (6ms)
+[wrangler:info] GET /api/books/search 200 OK (20ms)
+[wrangler:info] GET /api/books/search 200 OK (21ms)
+[wrangler:info] GET /api/books/search 200 OK (23ms)
+[wrangler:info] GET /api/books/search 200 OK (18ms)
+[wrangler:info] GET /api/books/search 400 Bad Request (4ms)
+ [32m✓[39m tests/integration/books.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 443[2mms[22m[39m
+[wrangler:info] GET /api/health 200 OK (18ms)
+[wrangler:info] GET / 200 OK (10ms)
+[wrangler:info] GET /assets/app.js 200 OK (7ms)
+[wrangler:info] GET /api/does-not-exist 404 Not Found (6ms)
+[wrangler:info] POST /api/orders 403 Forbidden (4ms)
+ [32m✓[39m tests/integration/starter.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 118[2mms[22m[39m
+[wrangler:info] GET /api/categories 200 OK (15ms)
+ [32m✓[39m tests/integration/categories.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 66[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m56 passed[39m[22m[90m (56)[39m
+[2m   Start at [22m 19:57:20
+[2m   Duration [22m 162.43s[2m (transform 378ms, setup 0ms, collect 1.58s, tests 156.90s, environment 4ms, prepare 1.21s)[22m
+
