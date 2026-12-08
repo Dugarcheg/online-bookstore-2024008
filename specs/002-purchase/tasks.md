@@ -4,7 +4,7 @@ description: "Task list for Atomic Book Purchase and Full-Text Search (Session 2
 
 # Tasks: Atomic Book Purchase and Full-Text Search
 
-**Input**: specs/002-purchase/spec.md, plan.md, data-model.md. **Status**: Draft (waiting for student approval).
+**Input**: specs/002-purchase/spec.md, plan.md, data-model.md. **Status**: Approved by the student 2026-12-08.
 
 Status values: `[ ]` not started, `[x]` done and verified by the student's own run (with evidence path).
 
