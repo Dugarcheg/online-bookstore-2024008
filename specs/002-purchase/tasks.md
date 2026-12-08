@@ -24,7 +24,7 @@ Status values: `[ ]` not started, `[x]` done and verified by the student's own r
 | T010 | [x] Integration tests and runner with read-only + write-enabled Workers | scripts/test-integration.mjs, tests/fixtures/purchase-fixtures.ts, tests/integration/*.test.ts, vitest.integration.config.ts | AC-ORDER-01..09, AC-FTS-01..05 | `npm run test:integration` → evidence/tests/lab2-integration.txt (done 2026-12-08: evidence/tests/2026-12-08-lab2-integration.txt) |
 | T011 | [x] 20-trial concurrency test | tests/concurrency/purchase-concurrency.test.ts | AC-ORDER-03, SC-001 | evidence/tests/lab2-concurrency.txt (done 2026-12-08: evidence/tests/2026-12-08-lab2-concurrency.txt) |
 | T012 | [x] Negative controls A, B, C | tests/concurrency/negative-control.test.ts, unsafe-purchase.ts, tests/fixtures/unsafe-schema.sql, tests/tsconfig.worker.json, package.json (typecheck) | SC-002 | evidence/tests/lab2-negative-control.txt (done 2026-12-08: evidence/tests/2026-12-08-lab2-negative-control.txt) |
-| T013 | [ ] Convergence, traceability, wiki | docs/traceability.md, wiki/*.md | all | Step 14 report; Step 15 lint |
+| T013 | [x] Convergence, traceability, wiki | docs/traceability.md, wiki/*.md | all | Step 14 report; Step 15 lint (done 2026-12-08: main agent convergence 16/16 PASS, checked in docs/ai-prompt-log.md; wiki ingest #2) |
 
 Also: `.dev.vars` with `WRITES_ENABLED=true` for local browser testing (student creates it; never committed). `wrangler.jsonc` keeps `"false"`.
 

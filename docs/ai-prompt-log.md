@@ -73,3 +73,16 @@ Each entry: what was asked, what the AI produced, what I checked, what I changed
 - Tool quirk: `wrangler d1 execute --json` prints SQL NULL as the string "null"; the tests compare `published_at IS NULL` instead.
 - Separate runs of the concurrency and negative-control files first failed (exit 1) while `npm run dev` was also running: wrangler `d1 execute --file sql/seed.sql` hit the FileHandle error above. After stopping dev both passed (20/20 trials; A/B/C as below). Fixed in the runner afterwards.
 - My machine (848c776): typecheck and build exit 0; unit 1/1, ui 21/21, integration 56/56; 20/20 concurrency trials; negative controls A overselling 20/20, B partial 20/20, C correct 20/20. Local migrations 0002/0003 applied, FTS5 backfill 17 of 17. Browser order 3, curl orders 2 (201 then 200, then 409), SQL Step 9.4 matches the receipt.
+
+## 2026-12-08 Session 2 Step 14: convergence review (main agent)
+
+- Prompt (after /new): the Step 14.3 convergence prompt for branch feature/002-purchase, limited to AC-ORDER-01..09, AC-UI-04..05, AC-FTS-01..05, with "do not run tests and do not modify any files" (the bot runs on Node 26; the project needs Node 22).
+- Result: 16 of 16 PASS, verdict CONVERGED, no corrections proposed. Mismatches listed by the bot were all by design (legacy `created`/`paid` events kept by 0003, FTS5 token matching vs LIKE, FTS5 export Not run).
+- My check against the code and evidence: the verdict matches my own runs, but the report has factual slips:
+  - AC-FTS-04: "25 Cyrillic characters (48 bytes) → 200" is wrong; the test uses 24 Cyrillic letters (48 bytes) → 200 and 25 (50 bytes) → 400.
+  - AC-ORDER-09: "405 (PUT)" is wrong; PUT /api/orders returns 404 `NOT_FOUND` (there is no 405 route). Both use the envelope, so the AC result is unchanged.
+  - AC-ORDER-07: "18 validation tests" is wrong; there are 13 (10 parameterized cases, one JSON test with three bodies, unknown customer, unknown book).
+  - Its integration table adds up to 52, not 56: it left out the 4 tests in tests/concurrency/ that run in the same suite.
+  - The 17 = 17 index count is in fts.test.ts, not fts-backfill.test.ts (that file checks ids 1-13 after upgrading 0001 + seed).
+  - AC-UI-04/05 were judged only from the mocked UI tests; the browser screenshots (evidence/browser/lab2-*.png) were not cited.
+- Lesson: an AI convergence verdict needs the same check as a test report; counts and status codes were wrong although the conclusion was right.
