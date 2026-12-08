@@ -1,0 +1,329 @@
+
+> online-bookstore-capstone@0.1.0 test:integration
+> npm run build && node scripts/test-integration.mjs tests/concurrency/purchase-concurrency.test.ts
+
+
+> online-bookstore-capstone@0.1.0 build
+> esbuild client/main.tsx --bundle --jsx=automatic --minify --outfile=public/assets/app.js
+
+
+  public/assets/app.js  191.8kb
+
+⚡ Done in 57ms
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌──────────────────┐
+│ name             │
+├──────────────────┤
+│ 0001_initial.sql │
+├──────────────────┤
+│ 0002_fts.sql     │
+├──────────────────┤
+│ 0003_outbox.sql  │
+└──────────────────┘
+? About to apply 3 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 11 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ 🕒️    │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ 🕒️    │
+└──────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ ✅     │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ 🕒️    │
+└──────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 13 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ ✅     │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ ✅     │
+└──────────────────┴────────┘
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Your Worker has access to the following bindings:
+Binding                                  Resource                  Mode
+env.DB (bookstore-test)                  D1 Database               local
+env.ASSETS                               Assets                    local
+env.WRITES_ENABLED ("false")             Environment Variable      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:40927
+[wrangler:info] GET /api/health 200 OK (230ms)
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌──────────────────┐
+│ name             │
+├──────────────────┤
+│ 0001_initial.sql │
+├──────────────────┤
+│ 0002_fts.sql     │
+├──────────────────┤
+│ 0003_outbox.sql  │
+└──────────────────┘
+? About to apply 3 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-writes/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 11 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ 🕒️    │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ 🕒️    │
+└──────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-writes/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ ✅     │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ 🕒️    │
+└──────────────────┴────────┘
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-writes/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 13 commands executed successfully.
+┌──────────────────┬────────┐
+│ name             │ status │
+├──────────────────┼────────┤
+│ 0001_initial.sql │ ✅     │
+├──────────────────┼────────┤
+│ 0002_fts.sql     │ ✅     │
+├──────────────────┼────────┤
+│ 0003_outbox.sql  │ ✅     │
+└──────────────────┴────────┘
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database DB (00000000-0000-0000-0000-000000000001) from ./state-writes/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 6 commands executed successfully.
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Your Worker has access to the following bindings:
+Binding                                  Resource                  Mode
+env.DB (bookstore-test)                  D1 Database               local
+env.ASSETS                               Assets                    local
+env.WRITES_ENABLED ("(hidden)")          Environment Variable      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:33433
+[wrangler:info] GET /api/health 200 OK (137ms)
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90m/home/dugar/Projects/online-bookstore-2024008[39m
+
+[wrangler:info] POST /api/orders 201 Created (51ms)
+[wrangler:info] POST /api/orders 409 Conflict (92ms)
+[wrangler:info] POST /api/orders 201 Created (32ms)
+[wrangler:info] POST /api/orders 409 Conflict (162ms)
+[wrangler:info] POST /api/orders 409 Conflict (91ms)
+[wrangler:info] POST /api/orders 201 Created (32ms)
+[wrangler:info] POST /api/orders 201 Created (46ms)
+[wrangler:info] POST /api/orders 409 Conflict (93ms)
+[wrangler:info] POST /api/orders 201 Created (34ms)
+[wrangler:info] POST /api/orders 409 Conflict (79ms)
+[wrangler:info] POST /api/orders 201 Created (36ms)
+[wrangler:info] POST /api/orders 409 Conflict (77ms)
+[wrangler:info] POST /api/orders 201 Created (38ms)
+[wrangler:info] POST /api/orders 409 Conflict (98ms)
+[wrangler:info] POST /api/orders 201 Created (44ms)
+[wrangler:info] POST /api/orders 409 Conflict (94ms)
+[wrangler:info] POST /api/orders 201 Created (39ms)
+[wrangler:info] POST /api/orders 409 Conflict (83ms)
+[wrangler:info] POST /api/orders 201 Created (32ms)
+[wrangler:info] POST /api/orders 409 Conflict (77ms)
+[wrangler:info] POST /api/orders 201 Created (33ms)
+[wrangler:info] POST /api/orders 409 Conflict (80ms)
+[wrangler:info] POST /api/orders 201 Created (33ms)
+[wrangler:info] POST /api/orders 409 Conflict (76ms)
+[wrangler:info] POST /api/orders 201 Created (32ms)
+[wrangler:info] POST /api/orders 409 Conflict (74ms)
+[wrangler:info] POST /api/orders 201 Created (34ms)
+[wrangler:info] POST /api/orders 409 Conflict (79ms)
+[wrangler:info] POST /api/orders 201 Created (33ms)
+[wrangler:info] POST /api/orders 409 Conflict (75ms)
+[wrangler:info] POST /api/orders 201 Created (45ms)
+[wrangler:info] POST /api/orders 409 Conflict (121ms)
+[wrangler:info] POST /api/orders 201 Created (53ms)
+[wrangler:info] POST /api/orders 409 Conflict (118ms)
+[wrangler:info] POST /api/orders 201 Created (44ms)
+[wrangler:info] POST /api/orders 409 Conflict (109ms)
+[wrangler:info] POST /api/orders 201 Created (42ms)
+[wrangler:info] POST /api/orders 409 Conflict (108ms)
+[wrangler:info] POST /api/orders 201 Created (51ms)
+[wrangler:info] POST /api/orders 409 Conflict (108ms)
+[90mstdout[2m | tests/concurrency/purchase-concurrency.test.ts[2m > [22m[2mprevents overselling in 20 independent trials (stock 1, two buyers)
+[22m[39mTrial 1: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 2: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 3: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 4: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 5: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 6: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 7: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 8: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 9: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 10: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 11: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 12: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 13: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 14: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 15: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 16: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 17: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 18: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 19: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+Trial 20: PASS (statuses 201/409, stock 0, orders 1, items 1, events 1)
+
+ [32m✓[39m tests/concurrency/purchase-concurrency.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 6826[2mms[22m[39m
+   [33m[2m✓[22m[39m prevents overselling in 20 independent trials (stock 1, two buyers) [33m 6824[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 17:31:59
+[2m   Duration [22m 7.23s[2m (transform 81ms, setup 0ms, collect 75ms, tests 6.83s, environment 0ms, prepare 101ms)[22m
+

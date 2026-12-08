@@ -1,0 +1,192 @@
+]633;E;echo "== Q1 stock";73cd5061-668c-4e40-967a-5799e68eebc5]633;C== Q1 stock
+[
+  {
+    "results": [
+      {
+        "id": 2,
+        "title": "Advanced Database Systems",
+        "stock": 3
+      },
+      {
+        "id": 7,
+        "title": "SQL for Database Beginners",
+        "stock": 19
+      },
+      {
+        "id": 12,
+        "title": "Database Recipes",
+        "stock": 14
+      },
+      {
+        "id": 13,
+        "title": "Time-Series Database Guide",
+        "stock": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+== Q2 orders
+[
+  {
+    "results": [
+      {
+        "id": 5,
+        "customer_id": 1,
+        "total_cents": 3100,
+        "status": "paid",
+        "created_at": "2026-12-08 09:23:01"
+      },
+      {
+        "id": 4,
+        "customer_id": 1,
+        "total_cents": 4900,
+        "status": "paid",
+        "created_at": "2026-12-08 09:20:36"
+      },
+      {
+        "id": 3,
+        "customer_id": 1,
+        "total_cents": 11800,
+        "status": "paid",
+        "created_at": "2026-12-08 09:16:14"
+      },
+      {
+        "id": 2,
+        "customer_id": 1,
+        "total_cents": 2900,
+        "status": "paid",
+        "created_at": "2026-12-08 09:13:20"
+      },
+      {
+        "id": 1,
+        "customer_id": 1,
+        "total_cents": 7000,
+        "status": "paid",
+        "created_at": "2026-12-07 06:04:23"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+== Q3 items
+[
+  {
+    "results": [
+      {
+        "order_id": 1,
+        "book_id": 1,
+        "quantity": 2,
+        "unit_price_cents": 3500
+      },
+      {
+        "order_id": 2,
+        "book_id": 7,
+        "quantity": 1,
+        "unit_price_cents": 2900
+      },
+      {
+        "order_id": 3,
+        "book_id": 2,
+        "quantity": 2,
+        "unit_price_cents": 5900
+      },
+      {
+        "order_id": 4,
+        "book_id": 13,
+        "quantity": 1,
+        "unit_price_cents": 4900
+      },
+      {
+        "order_id": 5,
+        "book_id": 12,
+        "quantity": 1,
+        "unit_price_cents": 3100
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+== Q4 events
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "event_type": "created",
+        "unpublished": 1,
+        "unprocessed": 1
+      },
+      {
+        "id": 2,
+        "order_id": 1,
+        "event_type": "paid",
+        "unpublished": 1,
+        "unprocessed": 1
+      },
+      {
+        "id": 3,
+        "order_id": 2,
+        "event_type": "order.created",
+        "unpublished": 1,
+        "unprocessed": 1
+      },
+      {
+        "id": 4,
+        "order_id": 3,
+        "event_type": "order.created",
+        "unpublished": 1,
+        "unprocessed": 1
+      },
+      {
+        "id": 5,
+        "order_id": 4,
+        "event_type": "order.created",
+        "unpublished": 1,
+        "unprocessed": 1
+      },
+      {
+        "id": 6,
+        "order_id": 5,
+        "event_type": "order.created",
+        "unpublished": 1,
+        "unprocessed": 1
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+== Q5 order 3
+[
+  {
+    "results": [
+      {
+        "order_id": 3,
+        "customer_id": 1,
+        "title": "Advanced Database Systems",
+        "quantity": 2,
+        "unit_price_cents": 5900,
+        "total_cents": 11800,
+        "stock": 3,
+        "event_type": "order.created"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
