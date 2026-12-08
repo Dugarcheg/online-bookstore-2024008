@@ -8,6 +8,12 @@ First ingest: 2026-12-07 (Lab 1 Step 9). Rules: WIKI-RULES.md.
 | [test-results-and-lessons.md](test-results-and-lessons.md) | Real test runs (15/15, then 2 failed, then 16/16), the whitespace defect and lessons |
 | [WIKI-RULES.md](WIKI-RULES.md) | Wiki rules from the instructor Starter (replace the earlier Lab 0 text) |
 | [log.md](log.md) | Append-only history of wiki operations |
+| [[database-transactions]] | D1 batch purchase, rollback evidence (Session 2) |
+| [[concurrency-control]] | 20 concurrent trials, negative controls A/B/C |
+| [[idempotency]] | Request key, replay 200, conflict 409, same-key retry |
+| [[fts5-search]] | LIKE vs FTS5, triggers, backfill, CHG-004 limits |
+| [[transactional-outbox]] | order.created rows written in the purchase batch |
+| [[react-purchase-flow]] | PurchaseForm, OrderReceipt, inventory refresh |
 
 ## Sources ingested
 
@@ -21,3 +27,15 @@ First ingest: 2026-12-07 (Lab 1 Step 9). Rules: WIKI-RULES.md.
 | raw/2026-12-07-curl-catalog-search.txt | Manual curl checks against `wrangler dev` |
 | raw/2026-12-07-vitest-chg-001-before.txt | Test run with the new CHG-001 tests, before the fix |
 | raw/2026-12-07-vitest-chg-001-after.txt | Test run after the CHG-001 fix |
+
+## Session 2 sources (student evidence, 2026-12-08)
+
+| Source | What it is |
+|---|---|
+| evidence/sql/2026-12-08-lab2-schema-before.txt, -schema-after.txt | Local schema before and after 0002/0003 |
+| evidence/sql/2026-12-08-lab2-like-query-plan.txt | LIKE result and EXPLAIN QUERY PLAN (SCAN books) |
+| evidence/sql/2026-12-08-lab2-fts-backfill.txt | FTS5 queries, 17 of 17 indexed, outbox rows |
+| evidence/sql/2026-12-08-lab2-curl-orders.txt | POST /api/orders 201, 200, 409 |
+| evidence/sql/2026-12-08-lab2-purchase-verification.txt | Step 9.4 queries 1-5 |
+| evidence/tests/2026-12-08-lab2-*.txt | unit, ui, integration, concurrency, negative-control logs |
+| evidence/browser/lab2-*.png | purchase + Network, receipt, sold out, retry |
