@@ -51,3 +51,10 @@ Each entry: what was asked, what the AI produced, what I checked, what I changed
 
 - specs/004-university-textbook-store/spec.md drafted by Claude from my proposal.md, read and committed by me (6cd8578). No implementation.
 - First wiki ingest (four pages) written by Claude following WIKI-RULES.md, because the bot was still rate-limited. Statements without a raw/ log are marked "Not verified".
+
+## 2026-12-08 Starter migration and main agent selection
+
+- The instructor sent the React edition of Lab 0 / Session 1 and Starter v0.1.0. Merge plan, code and tests prepared by Claude (claude.ai) as git bundles; I reviewed, ran every check myself and approved CHG-002 and CHG-003.
+- My machine: typecheck, build, test:unit 1/1, test:ui 9/9, test:integration 17/17, all exit 0. SQL, API and browser search IDs match (evidence/sql, evidence/browser).
+- Main agent: added `online-bookstore` to the Project Registry in ~/.openclaw/workspace/AGENTS.md (backup AGENTS.md.bak-2026-12-08). The separate `bookstore` agent and bot are no longer used. Selection prompt (Lab 0 4.11) sent to the main bot after /new; it reported the correct path, branch feature/starter-migration, clean tree, no files modified (evidence/setup/2026-12-08-main-agent-selection.png).
+- AI errors found by me: the bot said `npm ci` was never run and that wrangler.jsonc has an all-zero UUID. Both false: it repeated README text instead of checking (npm ci exit 0; wrangler.jsonc has the real bookstore-db ID). Spec Kit reported as 1.4.2 (integration.json); course pin is 1.4.4, not changed.
