@@ -1,7 +1,7 @@
 // specs/002-purchase: AC-FTS-02 backfill (TC-17). Task T003.
 // Reproduces the real upgrade path: 0001 + seed first, then 0002/0003 on a separate fresh local D1.
 import {execFile} from 'node:child_process';
-import {cp, mkdtemp, readdir, rm, writeFile} from 'node:fs/promises';
+import {cp, mkdtemp, readdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {promisify} from 'node:util';
@@ -22,7 +22,8 @@ it('books that existed before 0002_fts.sql are found after the migration (rebuil
     '--local', '--config', join(dir, 'wrangler.json'), '--persist-to', join(dir, 'state')],
     {cwd: dir, env: {...process.env, CI: 'true', WRANGLER_SEND_METRICS: 'false'}});
   await wrangler('d1', 'migrations', 'apply', 'DB');
-  await wrangler('d1', 'execute', 'DB', '--file', resolve('sql/seed.sql'));
+  // --command instead of --file: see scripts/test-integration.mjs (wrangler 4.50.0 FileHandle error).
+  await wrangler('d1', 'execute', 'DB', `--command=${await readFile('sql/seed.sql', 'utf8')}`);
   for (const f of await readdir(join(dir, 'all'))) if (f.endsWith('.sql')) await cp(join(dir, 'all', f), join(migrations, f));
   await wrangler('d1', 'migrations', 'apply', 'DB');
   const {stdout} = await wrangler('d1', 'execute', 'DB', '--json', '--command',

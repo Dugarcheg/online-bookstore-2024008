@@ -4,7 +4,7 @@
 //   B: approved migrations (CHECK)   + unsafe purchase
 //   C: approved migrations (CHECK)   + real createPurchase()  (src/services/purchase.ts, one D1 batch)
 import {execFile} from 'node:child_process';
-import {mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {promisify} from 'node:util';
@@ -28,7 +28,7 @@ async function localDb(schema: 'unsafe' | 'approved') {
     d1_databases: [{binding: 'DB', database_name: 'negative', database_id: '00000000-0000-0000-0000-000000000003',
       migrations_dir: resolve('migrations')}]}));
   const args = schema === 'unsafe'
-    ? ['d1', 'execute', 'DB', '--file', resolve('tests/fixtures/unsafe-schema.sql')]
+    ? ['d1', 'execute', 'DB', `--command=${await readFile('tests/fixtures/unsafe-schema.sql', 'utf8')}`] // not --file, see scripts/test-integration.mjs
     : ['d1', 'migrations', 'apply', 'DB'];
   await run(process.execPath, [resolve('node_modules/wrangler/bin/wrangler.js'), ...args, '--local', '--config', config,
     '--persist-to', join(dir, 'state')], {cwd: dir, env: {...process.env, CI: 'true', WRANGLER_SEND_METRICS: 'false'}});

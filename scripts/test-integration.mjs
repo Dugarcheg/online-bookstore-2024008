@@ -25,7 +25,9 @@ async function freePort() {
 async function startWorker(state, writes) {
   // Fresh local fixture (never remote): migrations, then the seed.
   await run(['d1','migrations','apply','DB','--local','--config','wrangler.json','--persist-to',state]);
-  await run(['d1','execute','DB','--local','--config','wrangler.json','--persist-to',state,'--file','sql/seed.sql']);
+  // The seed is passed with --command=<sql> (one argument, so leading '--' comments are not parsed as flags), not --file: wrangler 4.50.0 `d1 execute --file` intermittently fails with
+  // "A FileHandle object was closed during garbage collection" (seen 2026-12-08 on Node 22 and Node 26).
+  await run(['d1','execute','DB','--local','--config','wrangler.json','--persist-to',state,`--command=${await readFile(join(temp,'sql','seed.sql'),'utf8')}`]);
   const port = await freePort();
   const url = `http://127.0.0.1:${port}`;
   const worker = spawn(process.execPath,[wranglerBin,'dev','--local','--config','wrangler.json','--ip','127.0.0.1','--port',String(port),'--persist-to',state,'--var',`WRITES_ENABLED:${writes}`],{cwd:temp,env,stdio:'inherit'});
