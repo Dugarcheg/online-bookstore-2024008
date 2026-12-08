@@ -43,10 +43,13 @@ export const getCategories = async (signal?: AbortSignal): Promise<Category[]> =
   (await json<CategoryRow[]>('/api/categories', {signal})).map(c => ({id: c.id, name: c.name, description: c.description}));
 export const getBooks = async (signal?: AbortSignal): Promise<Book[]> => toBooks(await json<unknown>('/api/books', {signal}));
 export const getBook = async (id: number, signal?: AbortSignal): Promise<Book> => toBook(await json<unknown>(`/api/books/${id}`, {signal}));
-export const searchBooks = async (q: string, signal?: AbortSignal): Promise<Book[]> =>
-  toBooks(await json<unknown>(`/api/books/search?q=${encodeURIComponent(q)}`, {signal}));
-// Later labs (not implemented by the Worker yet).
+// specs/002-purchase FR-UI-07 / CHG-004: mode=fts is sent only for full-text search; SQL search keeps the Session 1 URL.
+export type SearchMode = 'like' | 'fts';
+export const searchBooks = async (q: string, signal?: AbortSignal, mode: SearchMode = 'like'): Promise<Book[]> =>
+  toBooks(await json<unknown>(`/api/books/search?q=${encodeURIComponent(q)}${mode === 'fts' ? '&mode=fts' : ''}`, {signal}));
+// specs/002-purchase: POST /api/orders. Non-2xx responses throw ApiError with the error code.
 export const purchase = (body: Purchase) => json<Receipt>('/api/orders', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+// Later labs (not implemented by the Worker yet).
 export const getOrderStatus = (id: number, key: string) => json<{status: 'pending' | 'processed'}>(`/api/orders/${id}/status`, {headers: {'X-Request-Key': key}});
 export const semanticSearch = (q: string, signal?: AbortSignal) => json<{books: RankedBook[]}>(`/api/books/semantic?q=${encodeURIComponent(q)}`, {signal});
 export const recommend = (question: string, signal?: AbortSignal) => json<{answer: string; books: Book[]}>('/api/recommendations', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question}), signal});
