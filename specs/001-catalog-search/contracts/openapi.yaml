@@ -79,7 +79,16 @@ paths:
           schema:
             type: string
             minLength: 1
-          description: Search query (matches title or author, case-insensitive). Empty string returns 400.
+            maxLength: 100
+          description: Search query (matches title or author, case-insensitive). Empty string returns 400. Longer than 100 characters, or longer than 48 UTF-8 bytes with mode=like, returns 400 (CHG-004).
+        - name: mode
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [like, fts]
+            default: like
+          description: like = SQL LIKE substring search (Session 1); fts = FTS5 token search ranked by bm25 (specs/002-purchase, CHG-004). Other values return 400.
       responses:
         '200':
           description: Matching books (max 10)

@@ -40,3 +40,18 @@
 - New tests: tests/ui/KeywordSearch.test.tsx and tests/ui/app.test.tsx (mocked fetch).
 - Approved by: student, 2026-12-08.
 - Status: implemented on branch `feature/starter-migration`; browser and SQL comparison evidence pending.
+
+## CHG-004: Search mode and query length limit (2026-12-08)
+
+- Feature: specs/001-catalog-search (search contract), introduced by specs/002-purchase (Session 2 Step 5.6).
+- Trigger: Session 2 adds FTS5. The guide proposes an optional `mode=fts` parameter and says the route must reject excessively long queries and unsupported modes. Replacing LIKE with FTS5 would change observable results (`base` matches "Database" with LIKE, not with FTS5 tokens), so LIKE stays the default.
+- Change:
+  - `GET /api/books/search` accepts `mode=like|fts`; missing `mode` = `like`. AC-SEARCH-01..06 keep their behavior for `like`.
+  - Unknown `mode` → 400 `INVALID_INPUT`.
+  - `q` longer than 100 characters after trimming → 400 `INVALID_INPUT` for both modes (before: no limit in the Worker; the UI already limits input to 100).
+  - `mode=like` and `q` longer than 48 UTF-8 bytes → 400 `INVALID_INPUT`. Found 2026-12-08 while writing the length test: D1 rejects LIKE patterns over 50 bytes ("LIKE or GLOB pattern too complex: SQLITE_ERROR"), so `q` of 49 ASCII characters (or 25 Cyrillic letters) returned HTTP 500 in the Session 1 code. These two limits are the only behavior changes for existing LIKE requests.
+  - `mode=fts` with no letters or digits in `q` → 200 `[]`.
+- Impact: spec 001 gets FR-SEARCH-07 (length limit) and a note that `mode` exists; OpenAPI gets the `mode` parameter. Schema: new migration 0002_fts.sql (no change to existing tables).
+- New tests: AC-FTS-03 (default mode unchanged), AC-FTS-04 (bad mode, 101 characters), 48/49-byte LIKE boundary (ASCII and Cyrillic).
+- Approved by: student, 2026-12-08 (together with specs/002-purchase/spec.md).
+- Status: approved; implementation on branch `feature/002-purchase` (tasks T005, T010).

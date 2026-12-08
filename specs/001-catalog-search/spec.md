@@ -83,6 +83,7 @@ A customer wants to find books by typing search terms that match against book ti
 - **FR-012**: Search results MUST NOT contain duplicate books. Each book appears at most once per response, even if the query matches both the title and author fields.
 - **FR-013**: GET /api/books MUST return all books in the same order as FR-011; there is no pagination in this feature. Search remains limited to 10 books (FR-005).
 - **FR-SEARCH-06**: Search MUST trim leading and trailing whitespace from `q` before validation and matching (AC-SEARCH-06). Added by CHG-001, see docs/changes.md.
+- **FR-SEARCH-07**: After trimming, `q` longer than 100 characters MUST return HTTP 400; with the default `mode=like`, `q` longer than 48 UTF-8 bytes MUST return HTTP 400 (D1 LIKE pattern limit). An optional `mode=like|fts` selects SQL or FTS5 search (specs/002-purchase FR-FTS-02); without `mode` the behavior above is unchanged. Added by CHG-004.
 
 ### Key Entities
 
@@ -127,7 +128,7 @@ A customer wants to find books by typing search terms that match against book ti
 - Found by testing after implementation: `q=%20%20database%20%20` returned `[]` while `q=database` returned 10 books. The spec had no whitespace rule.
 - Approved change: add FR-SEARCH-06 (trim leading and trailing whitespace) and AC-SEARCH-06. This supersedes the 2026-12-06 answer to Q1 for whitespace-only input: it is now empty after trimming and returns 400.
 
-### Change 2026-12-08 (CHG-003): React user interface (proposed, waiting for student approval)
+### Change 2026-12-08 (CHG-003): React user interface (approved by the student 2026-12-08, see docs/changes.md)
 
 Source: Session 1 (React edition) Step 2.4 and Step 5. The approved API (FR-001..FR-013, FR-SEARCH-06) is not changed; this adds the browser UI that presents it.
 
