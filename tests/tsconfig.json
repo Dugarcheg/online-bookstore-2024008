@@ -18,5 +18,9 @@
     "**/*.tsx",
     "../vitest.config.ts",
     "../vitest.integration.config.ts"
+  ],
+  "exclude": [
+    "concurrency/negative-control.test.ts",
+    "concurrency/unsafe-purchase.ts"
   ]
 }
