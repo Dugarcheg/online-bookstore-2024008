@@ -29,7 +29,7 @@
   - Tool versions follow the Starter pins (Node 22, wrangler 4.50.0, vitest 3.2.4, React 19.1.1).
   - Wiki moves from `docs/llm-wiki/` to `wiki/` (Starter layout). Older entries in this file and in docs/ai-prompt-log.md keep their original paths; `docs/llm-wiki/raw/X` is now `wiki/raw/X`.
 - Impact on ACs: AC-SEARCH-01..06 unchanged; only the error body shape in the AC-SEARCH-05 and 404 tests changed.
-- Approved by: student, pending (proposed 2026-12-08).
+- Approved by: student, 2026-12-08.
 - Status: implemented on branch `feature/starter-migration`; evidence to be recorded from the student's machine.
 
 ## CHG-003: React user interface for catalog and search (2026-12-08)
@@ -38,5 +38,5 @@
 - Trigger: the React edition of Session 1 requires a React frontend (Step 5) and AC-UI-01..03; the original spec 001 covered only the API.
 - Change: add User Story 4, AC-UI-01..03, FR-UI-01..03 to spec.md and tasks T042-T047. API behaviour unchanged.
 - New tests: tests/ui/KeywordSearch.test.tsx and tests/ui/app.test.tsx (mocked fetch).
-- Approved by: student, pending (proposed 2026-12-08).
+- Approved by: student, 2026-12-08.
 - Status: implemented on branch `feature/starter-migration`; browser and SQL comparison evidence pending.

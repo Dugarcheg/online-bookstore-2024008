@@ -278,4 +278,4 @@ With multiple developers:
 - [x] T044 [P] Components: BookCard, BookCatalog, KeywordSearch, BookDetail (client/components/)
 - [x] T045 client/App.tsx: health status, catalog, search, detail, loading/empty/error states, "Show all books"
 - [x] T046 UI tests (tests/ui/): KeywordSearch submit, App catalog/search/detail/empty/error with mocked fetch (AC-UI-01..03)
-- [ ] T047 Run typecheck, build, test:unit, test:ui, test:integration; check in the browser with DevTools Network and compare IDs with direct D1 SQL (AC-UI-02 evidence)
+- [x] T047 Run typecheck, build, test:unit, test:ui, test:integration; check in the browser with DevTools Network and compare IDs with direct D1 SQL (AC-UI-02 evidence)
