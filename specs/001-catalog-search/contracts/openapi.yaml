@@ -212,18 +212,20 @@ components:
           description: Record creation timestamp
 
     ErrorResponse:
+      # CHG-002 (2026-12-08): Starter v0.1.0 error envelope.
       type: object
       required:
         - error
-        - message
       properties:
         error:
-          type: string
-          description: Error code
-        message:
-          type: string
-          description: Human-readable message
-        details:
           type: object
-          nullable: true
-          description: Optional error details
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+              description: Error code from src/http.ts (INVALID_INPUT, BOOK_NOT_FOUND, NOT_FOUND, WRITES_DISABLED, INTERNAL_ERROR, ...)
+            message:
+              type: string
+              description: Human-readable message without SQL or stack traces

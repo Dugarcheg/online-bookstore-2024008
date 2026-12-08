@@ -270,3 +270,12 @@ With multiple developers:
 - [x] T039 Add FR-SEARCH-06 and AC-SEARCH-06 to spec.md; update FR-007, Assumptions and acceptance scenario 5
 - [x] T040 Add test AC-SEARCH-06 and change the whitespace-only test to expect 400; run and confirm they fail before the fix
 - [x] T041 Trim `q` in src/routes/books.ts before validation and search; rerun all tests
+
+## Change CHG-003: React user interface (2026-12-08, proposed)
+
+- [x] T042 Record CHG-003 in docs/changes.md; add User Story 4, AC-UI-01..03 and FR-UI-01..03 to spec.md
+- [x] T043 [P] client/types.ts and client/api.ts: Book/Category types, snake_case → camelCase mapping, ApiError from the Starter error envelope
+- [x] T044 [P] Components: BookCard, BookCatalog, KeywordSearch, BookDetail (client/components/)
+- [x] T045 client/App.tsx: health status, catalog, search, detail, loading/empty/error states, "Show all books"
+- [x] T046 UI tests (tests/ui/): KeywordSearch submit, App catalog/search/detail/empty/error with mocked fetch (AC-UI-01..03)
+- [x] T047 Run typecheck, build, test:unit, test:ui, test:integration; check in the browser with DevTools Network and compare IDs with direct D1 SQL (AC-UI-02 evidence)

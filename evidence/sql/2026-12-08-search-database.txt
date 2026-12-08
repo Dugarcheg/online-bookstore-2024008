@@ -1,0 +1,60 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.171.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database DB (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 2,
+        "title": "Advanced Database Systems"
+      },
+      {
+        "id": 1,
+        "title": "Database Basics"
+      },
+      {
+        "id": 10,
+        "title": "Database Migrations at Scale"
+      },
+      {
+        "id": 12,
+        "title": "Database Recipes"
+      },
+      {
+        "id": 6,
+        "title": "Database Security in Practice"
+      },
+      {
+        "id": 4,
+        "title": "database tuning handbook"
+      },
+      {
+        "id": 5,
+        "title": "Distributed Database Patterns"
+      },
+      {
+        "id": 9,
+        "title": "Graph Database Modeling"
+      },
+      {
+        "id": 8,
+        "title": "NoSQL vs Relational Database"
+      },
+      {
+        "id": 11,
+        "title": "Practical Data Engineering"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]

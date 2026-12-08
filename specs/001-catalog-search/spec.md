@@ -126,3 +126,23 @@ A customer wants to find books by typing search terms that match against book ti
 
 - Found by testing after implementation: `q=%20%20database%20%20` returned `[]` while `q=database` returned 10 books. The spec had no whitespace rule.
 - Approved change: add FR-SEARCH-06 (trim leading and trailing whitespace) and AC-SEARCH-06. This supersedes the 2026-12-06 answer to Q1 for whitespace-only input: it is now empty after trimming and returns 400.
+
+### Change 2026-12-08 (CHG-003): React user interface (proposed, waiting for student approval)
+
+Source: Session 1 (React edition) Step 2.4 and Step 5. The approved API (FR-001..FR-013, FR-SEARCH-06) is not changed; this adds the browser UI that presents it.
+
+#### User Story 4 - Use the catalog in the browser (Priority: P1)
+
+As a customer, I want to browse, search and open book details in the web page, and see clear messages while data loads, when nothing is found and when a request fails.
+
+**Acceptance Scenarios**:
+
+1. **Given** the local Worker with the seeded D1, **When** the customer opens `/`, **Then** the page requests `GET /api/books` and shows one card per returned book with title, author, price (`price_cents / 100`, two decimals) and stock ("Sold out" when stock is 0) (AC-UI-01).
+2. **Given** the catalog page, **When** the customer submits "database" in the search form, **Then** the page requests `GET /api/books/search?q=database` and shows exactly the books of that response, in the same order; the IDs match the direct D1 SQL query (AC-UI-02).
+3. **Given** any request, **Then** the page shows a loading message while it is pending, "No books found." for an empty list, an error message (role="alert") when the API fails, and **When** "View details" is clicked, **Then** the page requests `GET /api/books/{id}` and shows description, price and stock; "Show all books" returns to the full catalog (AC-UI-03).
+
+#### Functional Requirements
+
+- **FR-UI-01**: Book data shown in the UI MUST come from the Worker API responses; the client MUST NOT filter or invent books (D1 is the source of truth).
+- **FR-UI-02**: The search form MUST send the text as typed (the Worker trims it, FR-SEARCH-06); the Search button is disabled while the field is empty or a request is pending; input length is limited to 100 characters in the form.
+- **FR-UI-03**: The client converts the API's snake_case fields (`price_cents`, `category_id`) to camelCase in `client/api.ts` only.
