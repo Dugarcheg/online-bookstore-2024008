@@ -14,6 +14,8 @@ export function ExtensionPanel({onSelectBook}: Props) {
   const [error, setError] = useState('');
   const [courseError, setCourseError] = useState('');
   const [coursesLoading, setCoursesLoading] = useState(true);
+  // CHG-006 / AC-EXT-06: required textbooks by default.
+  const [showAll, setShowAll] = useState(false);
 
   // Course list: once, on mount.
   useEffect(() => {
@@ -31,12 +33,12 @@ export function ExtensionPanel({onSelectBook}: Props) {
     if (!selectedCourse) { setLoading(false); return; }
     const controller = new AbortController();
     setLoading(true);
-    getCourseBooks(Number(selectedCourse), controller.signal)
+    getCourseBooks(Number(selectedCourse), controller.signal, showAll)
       .then(result => { if (!controller.signal.aborted) setBooks(result.books); })
       .catch(() => { if (!controller.signal.aborted) setError('Could not load textbooks.'); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
-  }, [selectedCourse]);
+  }, [selectedCourse, showAll]);
 
   return <section aria-labelledby="courses-title">
     <h2 id="courses-title">University Textbook Store</h2>
@@ -45,13 +47,17 @@ export function ExtensionPanel({onSelectBook}: Props) {
       <option value="">Choose a course</option>
       {courses.map(course => <option key={course.id} value={course.id}>{course.courseCode} - {course.courseName}</option>)}
     </select>
+    <label>
+      <input type="checkbox" checked={showAll} onChange={e => setShowAll(e.target.checked)} />
+      Show all textbooks
+    </label>
     <div role="status">
       {coursesLoading && <p>Loading courses...</p>}
       {courseError && <p className="error">{courseError}</p>}
       {!coursesLoading && !courseError && courses.length === 0 && <p>No courses available.</p>}
       {loading && <p>Loading textbooks...</p>}
       {error && <p className="error">{error}</p>}
-      {selectedCourse && !loading && !error && books.length === 0 && <p>No linked textbooks.</p>}
+      {selectedCourse && !loading && !error && books.length === 0 && <p>{showAll ? 'No linked textbooks.' : 'No required textbooks.'}</p>}
     </div>
     {books.map(book => <article key={book.id} className="card">
       <h3>{book.title}</h3>

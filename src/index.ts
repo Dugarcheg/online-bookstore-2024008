@@ -46,7 +46,7 @@ export default {
         if (status) return await getOrderStatus(request, env, status[1]);
         if (path === '/api/courses') return await listCourses(env);
         const course = path.match(/^\/api\/courses\/([^/]+)\/books$/);
-        if (course) return await getCourseBooks(env, course[1]);
+        if (course) return await getCourseBooks(env, course[1], url);
       }
       if (request.method === 'POST' && path === '/api/orders') return await handleOrder(request, env, ctx);
       if (request.method === 'POST' && path === '/api/recommendations') return await recommendationRoute(request, env);

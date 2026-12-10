@@ -29,7 +29,8 @@ As a university student, I want to select a course and view its associated textb
 3. **Given** an existing pair (course 1, book 1), **When** the same pair is inserted again, **Then** the primary key rejects it and `COUNT(*)` stays 1 (AC-EXT-03).
 4. **Given** an unknown course ID, **Then** 404 `COURSE_NOT_FOUND`; a malformed ID gives 400 `INVALID_INPUT` (AC-EXT-05).
 5. **Given** an existing course without books, **Then** 200 `{"books": []}` (boundary).
-6. **Given** the Courses page, **When** the student selects a course, **Then** ExtensionPanel calls `GET /api/courses/{id}/books`, shows Required/Optional, D1 price and stock, and "View Book" opens the existing BookDetail.
+6. **Given** a course with required and optional books, **When** `GET /api/courses/{id}/books` is called without `all=true`, **Then** only required books are returned; with `all=true` every linked book is returned (AC-EXT-06, CHG-006).
+7. **Given** the Courses page, **When** the student selects a course, **Then** ExtensionPanel calls `GET /api/courses/{id}/books`, shows Required/Optional, D1 price and stock, and "View Book" opens the existing BookDetail.
 
 ## Requirements
 
@@ -38,7 +39,7 @@ As a university student, I want to select a course and view its associated textb
 - **FR-EXT-03**: Links are created only by seed data (`sql/seed-extension.sql`); there is no write API in this version (no authentication).
 - **FR-EXT-04**: Deleting a linked book is blocked (RESTRICT); deleting a course removes its links (CASCADE).
 - **FR-EXT-05**: `GET /api/courses` → `{courses: [{id, courseCode, courseName}]}` ordered by `course_code`.
-- **FR-EXT-06**: `GET /api/courses/{id}/books` → `{books: [{id, title, author, priceCents, stock, required}]}` via JOIN on `course_books`, ordered by book ID. ID must match `^[1-9]\d*$`.
+- **FR-EXT-06**: `GET /api/courses/{id}/books[?all=true]` → `{books: [{id, title, author, priceCents, stock, required}]}` via JOIN on `course_books`, ordered by book ID; by default `required = 1` only, `all=true` (exactly this value) returns every link (CHG-006). The React panel has a "Show all textbooks" checkbox. ID must match `^[1-9]\d*$`.
 - **FR-EXT-07**: All SQL is parameterized (Constitution IV). Error code `COURSE_NOT_FOUND` is added to the error contract.
 
 ## ERD (extension tables)
@@ -63,7 +64,7 @@ Cardinality: courses 1:N course_books, books 1:N course_books, so courses ↔ bo
 
 ## Success Criteria
 
-- **SC-EXT-01**: AC-EXT-01..05 each have an automated test against real local D1 (`tests/integration/courses.test.ts`): at least two normal and one failure/boundary test.
+- **SC-EXT-01**: AC-EXT-01..06 each have an automated test against real local D1 (`tests/integration/courses.test.ts`): at least two normal and one failure/boundary test.
 - **SC-EXT-02**: The API response for course 1 equals the direct SQL JOIN result (test + evidence).
 
 ## Out of Scope

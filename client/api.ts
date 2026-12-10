@@ -58,5 +58,6 @@ export const getRecommendations = (question: string, signal?: AbortSignal) =>
   json<RecommendationResult>('/api/recommendations', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question}), signal});
 // specs/004-university-textbook-store.
 export const getCourses = (signal?: AbortSignal) => json<{courses: Course[]}>('/api/courses', {signal});
-export const getCourseBooks = (courseId: number, signal?: AbortSignal) =>
-  json<{books: CourseBook[]}>(`/api/courses/${courseId}/books`, {signal});
+// CHG-006: all=true is sent only when the student asks for every linked textbook.
+export const getCourseBooks = (courseId: number, signal?: AbortSignal, all = false) =>
+  json<{books: CourseBook[]}>(`/api/courses/${courseId}/books${all ? '?all=true' : ''}`, {signal});

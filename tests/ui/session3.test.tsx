@@ -137,17 +137,22 @@ describe('ExtensionPanel', () => {
   it('loads courses, calls the API for the selected course and shows only its textbooks', async () => {
     const m = stubFetch(async (url) => url === '/api/courses'
       ? json(200, {courses: [{id: 1, courseCode: 'DB301', courseName: 'Database Theory and Application'}, {id: 2, courseCode: 'SE301', courseName: 'Software Engineering'}]})
-      : url === '/api/courses/1/books'
+      : url === '/api/courses/1/books?all=true'
         ? json(200, {books: [{id: 1, title: 'Database Basics', author: 'Anna Lee', priceCents: 3500, stock: 12, required: 1},
           {id: 3, title: 'Relational Database Design', author: 'Carla Diaz', priceCents: 4200, stock: 8, required: 0}]})
-        : json(200, {books: []}));
+        : url === '/api/courses/1/books'
+          ? json(200, {books: [{id: 1, title: 'Database Basics', author: 'Anna Lee', priceCents: 3500, stock: 12, required: 1}]})
+          : json(200, {books: []}));
     render(<ExtensionPanel onSelectBook={vi.fn()} />);
     await screen.findByRole('option', {name: 'DB301 - Database Theory and Application'});
     fireEvent.change(screen.getByLabelText('Select Course'), {target: {value: '1'}});
     expect(await screen.findByText('Database Basics')).toBeInTheDocument();
     expect(screen.getByText('Required')).toBeInTheDocument();
-    expect(screen.getByText('Optional')).toBeInTheDocument();
-    expect(m.mock.calls.map(c => c[0])).toEqual(['/api/courses', '/api/courses/1/books']);
+    expect(screen.queryByText('Optional')).not.toBeInTheDocument();
+    // CHG-006: "Show all textbooks" requests all=true and adds the optional book.
+    fireEvent.click(screen.getByLabelText('Show all textbooks'));
+    expect(await screen.findByText('Optional')).toBeInTheDocument();
+    expect(m.mock.calls.map(c => c[0])).toEqual(['/api/courses', '/api/courses/1/books', '/api/courses/1/books?all=true']);
     fireEvent.change(screen.getByLabelText('Select Course'), {target: {value: '2'}});
     await screen.findByText('No linked textbooks.');
     expect(screen.queryByText('Database Basics')).not.toBeInTheDocument();
