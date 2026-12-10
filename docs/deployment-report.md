@@ -20,7 +20,7 @@ Session 4 (Lab 4, Step 4 and Step 5), 2026-12-10. Read-only public demo on Cloud
 | Cron | `*/5 * * * *` (outbox drain) |
 | WRITES_ENABLED | `false` (also `DEV_ROUTES=false`) |
 | AI cost guard | `AI_LIMITER` 10 requests / 60 s per client IP, checked before any Workers AI call |
-| CI status | Not run yet for this branch at the time of writing (branch not pushed); see the pull request |
+| CI status | PR #5 (`sprint-3-verify-release` → `main`): CI `verify` passed on pull_request (2 min) and push (1 min) at 975c9bc (code 366cad1 + documents + evidence), 2026-12-10. The deployed code 366cad1 is unchanged in that head. |
 
 Bindings printed by the deploy (evidence/deployments/2026-12-10-deploy.txt): ORDER_QUEUE, DB (bookstore-db), VECTORIZE (bookstore-2024008-books-demo), AI, AI_LIMITER (10 requests/60s), ASSETS, WRITES_ENABLED "false", DEV_ROUTES "false", SEMANTIC_MIN_SCORE "0.62", GENERATION_MODEL.
 
