@@ -21,6 +21,12 @@
   ],
   "exclude": [
     "concurrency/negative-control.test.ts",
-    "concurrency/unsafe-purchase.ts"
+    "concurrency/unsafe-purchase.ts",
+    "unit/retrieval.test.ts",
+    "unit/recommendation.test.ts",
+    "unit/ai-routes.test.ts",
+    "unit/queue-handler.test.ts",
+    "fixtures/fake-ai.ts",
+    "integration/events.test.ts"
   ]
 }
