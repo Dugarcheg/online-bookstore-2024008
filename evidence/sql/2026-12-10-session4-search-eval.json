@@ -1,0 +1,770 @@
+{
+  "started": "2026-12-10T03:50:48.114Z",
+  "base": "http://127.0.0.1:8787",
+  "trials": 6,
+  "semanticTrials": 3,
+  "withSemantic": true,
+  "rows": [
+    {
+      "mode": "LIKE",
+      "query": "Q1",
+      "q": "Relational Database Design",
+      "status": 200,
+      "ids": [
+        3
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        167.28,
+        22.94,
+        22.5,
+        18.63,
+        21.11,
+        24.32
+      ],
+      "firstMs": 167.282611,
+      "warmMedianMs": 22.499700999999988,
+      "p3": 0.3333333333333333,
+      "p5": 0.2,
+      "p10": 0.1,
+      "relevantReturned": 1,
+      "relevantTotal": 1,
+      "noMatchOk": null
+    },
+    {
+      "mode": "LIKE",
+      "query": "Q2",
+      "q": "database",
+      "status": 200,
+      "ids": [
+        2,
+        1,
+        10,
+        12,
+        6,
+        4,
+        5,
+        9,
+        8,
+        11
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        27.16,
+        19.29,
+        20.47,
+        18.75,
+        16.88,
+        16.07
+      ],
+      "firstMs": 27.15560099999999,
+      "warmMedianMs": 18.75300100000004,
+      "p3": 1,
+      "p5": 1,
+      "p10": 0.9,
+      "relevantReturned": 9,
+      "relevantTotal": 12,
+      "noMatchOk": null
+    },
+    {
+      "mode": "LIKE",
+      "query": "Q3",
+      "q": "DATABASE",
+      "status": 200,
+      "ids": [
+        2,
+        1,
+        10,
+        12,
+        6,
+        4,
+        5,
+        9,
+        8,
+        11
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        15.98,
+        16.99,
+        16.84,
+        16.27,
+        16.32,
+        16.93
+      ],
+      "firstMs": 15.981000999999992,
+      "warmMedianMs": 16.835600999999997,
+      "p3": 1,
+      "p5": 1,
+      "p10": 0.9,
+      "relevantReturned": 9,
+      "relevantTotal": 12,
+      "noMatchOk": null
+    },
+    {
+      "mode": "LIKE",
+      "query": "Q4",
+      "q": "  database  ",
+      "status": 200,
+      "ids": [
+        2,
+        1,
+        10,
+        12,
+        6,
+        4,
+        5,
+        9,
+        8,
+        11
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        17.37,
+        17.48,
+        18.26,
+        20.09,
+        43.7,
+        16.36
+      ],
+      "firstMs": 17.36670099999992,
+      "warmMedianMs": 18.25790100000006,
+      "p3": 1,
+      "p5": 1,
+      "p10": 0.9,
+      "relevantReturned": 9,
+      "relevantTotal": 12,
+      "noMatchOk": null
+    },
+    {
+      "mode": "LIKE",
+      "query": "Q5",
+      "q": "How to learn database design",
+      "status": 200,
+      "ids": [],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        15.9,
+        16.22,
+        15.76,
+        17.89,
+        19.69,
+        39.33
+      ],
+      "firstMs": 15.901100999999926,
+      "warmMedianMs": 17.88940200000002,
+      "p3": 0,
+      "p5": 0,
+      "p10": 0,
+      "relevantReturned": 0,
+      "relevantTotal": 3,
+      "noMatchOk": null
+    },
+    {
+      "mode": "LIKE",
+      "query": "Q6",
+      "q": "keeping data safe from attackers",
+      "status": 200,
+      "ids": [],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        29.17,
+        23.7,
+        22.32,
+        23.64,
+        23.14,
+        18.4
+      ],
+      "firstMs": 29.16660200000001,
+      "warmMedianMs": 23.136901999999964,
+      "p3": 0,
+      "p5": 0,
+      "p10": 0,
+      "relevantReturned": 0,
+      "relevantTotal": 1,
+      "noMatchOk": null
+    },
+    {
+      "mode": "LIKE",
+      "query": "Q7",
+      "q": "zzznomatch",
+      "status": 200,
+      "ids": [],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        18.56,
+        19.12,
+        19.23,
+        20.63,
+        20.96,
+        19.61
+      ],
+      "firstMs": 18.557501000000002,
+      "warmMedianMs": 19.61130100000014,
+      "p3": 0,
+      "p5": 0,
+      "p10": 0,
+      "relevantReturned": 0,
+      "relevantTotal": 0,
+      "noMatchOk": true
+    },
+    {
+      "mode": "FTS5",
+      "query": "Q1",
+      "q": "Relational Database Design",
+      "status": 200,
+      "ids": [
+        3
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        31.45,
+        18.36,
+        19.87,
+        18.78,
+        19.53,
+        20.49
+      ],
+      "firstMs": 31.45390199999997,
+      "warmMedianMs": 19.530001000000084,
+      "p3": 0.3333333333333333,
+      "p5": 0.2,
+      "p10": 0.1,
+      "relevantReturned": 1,
+      "relevantTotal": 1,
+      "noMatchOk": null
+    },
+    {
+      "mode": "FTS5",
+      "query": "Q2",
+      "q": "database",
+      "status": 200,
+      "ids": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        6,
+        7,
+        8
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        25.15,
+        24.19,
+        27.79,
+        24.12,
+        19.72,
+        21.79
+      ],
+      "firstMs": 25.15440200000012,
+      "warmMedianMs": 24.118201999999883,
+      "p3": 1,
+      "p5": 1,
+      "p10": 1,
+      "relevantReturned": 10,
+      "relevantTotal": 12,
+      "noMatchOk": null
+    },
+    {
+      "mode": "FTS5",
+      "query": "Q3",
+      "q": "DATABASE",
+      "status": 200,
+      "ids": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        6,
+        7,
+        8
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        22.86,
+        20.69,
+        23.94,
+        28.37,
+        22.59,
+        19.51
+      ],
+      "firstMs": 22.861301999999796,
+      "warmMedianMs": 22.593701999999894,
+      "p3": 1,
+      "p5": 1,
+      "p10": 1,
+      "relevantReturned": 10,
+      "relevantTotal": 12,
+      "noMatchOk": null
+    },
+    {
+      "mode": "FTS5",
+      "query": "Q4",
+      "q": "  database  ",
+      "status": 200,
+      "ids": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        6,
+        7,
+        8
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        17.66,
+        18.2,
+        19.13,
+        21.08,
+        19.86,
+        22.52
+      ],
+      "firstMs": 17.659100999999964,
+      "warmMedianMs": 19.862701000000015,
+      "p3": 1,
+      "p5": 1,
+      "p10": 1,
+      "relevantReturned": 10,
+      "relevantTotal": 12,
+      "noMatchOk": null
+    },
+    {
+      "mode": "FTS5",
+      "query": "Q5",
+      "q": "How to learn database design",
+      "status": 200,
+      "ids": [],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        21.01,
+        19.86,
+        19.29,
+        20.43,
+        18.35,
+        15.93
+      ],
+      "firstMs": 21.005902000000106,
+      "warmMedianMs": 19.290901000000076,
+      "p3": 0,
+      "p5": 0,
+      "p10": 0,
+      "relevantReturned": 0,
+      "relevantTotal": 3,
+      "noMatchOk": null
+    },
+    {
+      "mode": "FTS5",
+      "query": "Q6",
+      "q": "keeping data safe from attackers",
+      "status": 200,
+      "ids": [],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        16.94,
+        17.51,
+        15.3,
+        18.02,
+        17.95,
+        15.62
+      ],
+      "firstMs": 16.943800999999894,
+      "warmMedianMs": 17.51010199999996,
+      "p3": 0,
+      "p5": 0,
+      "p10": 0,
+      "relevantReturned": 0,
+      "relevantTotal": 1,
+      "noMatchOk": null
+    },
+    {
+      "mode": "FTS5",
+      "query": "Q7",
+      "q": "zzznomatch",
+      "status": 200,
+      "ids": [],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        15.36,
+        16.4,
+        16.28,
+        17.47,
+        17.06,
+        16.57
+      ],
+      "firstMs": 15.364200999999866,
+      "warmMedianMs": 16.567500999999993,
+      "p3": 0,
+      "p5": 0,
+      "p10": 0,
+      "relevantReturned": 0,
+      "relevantTotal": 0,
+      "noMatchOk": true
+    },
+    {
+      "mode": "Semantic",
+      "query": "Q1",
+      "q": "Relational Database Design",
+      "status": 200,
+      "ids": [
+        3,
+        1,
+        12,
+        4,
+        11,
+        8,
+        6,
+        5,
+        9,
+        10
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        1302.64,
+        890.32,
+        889.64
+      ],
+      "firstMs": 1302.6380580000005,
+      "warmMedianMs": 889.9812894999977,
+      "p3": 0.3333333333333333,
+      "p5": 0.2,
+      "p10": 0.1,
+      "relevantReturned": 1,
+      "relevantTotal": 1,
+      "noMatchOk": null
+    },
+    {
+      "mode": "Semantic",
+      "query": "Q2",
+      "q": "database",
+      "status": 200,
+      "ids": [
+        1,
+        12,
+        11,
+        2,
+        4,
+        3,
+        7,
+        8,
+        9,
+        10
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        886.51,
+        952.62,
+        909.31
+      ],
+      "firstMs": 886.5136950000015,
+      "warmMedianMs": 930.9651395000037,
+      "p3": 0.6666666666666666,
+      "p5": 0.8,
+      "p10": 0.9,
+      "relevantReturned": 9,
+      "relevantTotal": 12,
+      "noMatchOk": null
+    },
+    {
+      "mode": "Semantic",
+      "query": "Q3",
+      "q": "DATABASE",
+      "status": 200,
+      "ids": [
+        1,
+        12,
+        11,
+        2,
+        4,
+        3,
+        7,
+        8,
+        9,
+        10
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        676.51,
+        740.43,
+        1535.19
+      ],
+      "firstMs": 676.5053640000042,
+      "warmMedianMs": 1137.8063145000015,
+      "p3": 0.6666666666666666,
+      "p5": 0.8,
+      "p10": 0.9,
+      "relevantReturned": 9,
+      "relevantTotal": 12,
+      "noMatchOk": null
+    },
+    {
+      "mode": "Semantic",
+      "query": "Q4",
+      "q": "  database  ",
+      "status": 200,
+      "ids": [
+        1,
+        12,
+        11,
+        2,
+        4,
+        3,
+        7,
+        8,
+        9,
+        10
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        607.14,
+        772.2,
+        1072.06
+      ],
+      "firstMs": 607.1372059999994,
+      "warmMedianMs": 922.1301630000016,
+      "p3": 0.6666666666666666,
+      "p5": 0.8,
+      "p10": 0.9,
+      "relevantReturned": 9,
+      "relevantTotal": 12,
+      "noMatchOk": null
+    },
+    {
+      "mode": "Semantic",
+      "query": "Q5",
+      "q": "How to learn database design",
+      "status": 200,
+      "ids": [
+        1,
+        12,
+        3,
+        7,
+        4,
+        10,
+        6,
+        11,
+        5,
+        2
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        973.47,
+        662.59,
+        752.94
+      ],
+      "firstMs": 973.4655179999972,
+      "warmMedianMs": 707.7664074999993,
+      "p3": 0.6666666666666666,
+      "p5": 0.6,
+      "p10": 0.3,
+      "relevantReturned": 3,
+      "relevantTotal": 3,
+      "noMatchOk": null
+    },
+    {
+      "mode": "Semantic",
+      "query": "Q6",
+      "q": "keeping data safe from attackers",
+      "status": 200,
+      "ids": [
+        6,
+        10,
+        11,
+        5,
+        12
+      ],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        830.71,
+        791.61,
+        1006.73
+      ],
+      "firstMs": 830.7078190000029,
+      "warmMedianMs": 899.1692259999982,
+      "p3": 0.3333333333333333,
+      "p5": 0.2,
+      "p10": 0.1,
+      "relevantReturned": 1,
+      "relevantTotal": 1,
+      "noMatchOk": null
+    },
+    {
+      "mode": "Semantic",
+      "query": "Q7",
+      "q": "zzznomatch",
+      "status": 200,
+      "ids": [],
+      "stableAcrossTrials": true,
+      "statuses": [
+        200,
+        200,
+        200
+      ],
+      "latenciesMs": [
+        574.84,
+        683.5,
+        682.6
+      ],
+      "firstMs": 574.8377069999988,
+      "warmMedianMs": 683.0502120000019,
+      "p3": 0,
+      "p5": 0,
+      "p10": 0,
+      "relevantReturned": 0,
+      "relevantTotal": 0,
+      "noMatchOk": true
+    }
+  ]
+}

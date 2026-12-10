@@ -1,0 +1,28 @@
+
+> online-bookstore-capstone@0.1.0 test:ui
+> vitest run --config vitest.config.ts --project ui
+
+
+ RUN  v3.2.4 /home/dugar/Projects/online-bookstore-2024008
+
+ ✓ |ui| tests/ui/OrderReceipt.test.tsx (1 test) 313ms
+   ✓ shows the Worker receipt values, including the purchase-time price  306ms
+ ✓ |ui| tests/ui/KeywordSearch.test.tsx (3 tests) 757ms
+   ✓ submits the entered keyword  535ms
+ ✓ |ui| tests/ui/session4.test.tsx (4 tests) 874ms
+   ✓ SemanticSearch (Session 4) > cancels the active request when the component unmounts  443ms
+ ✓ |ui| tests/ui/PurchaseForm.test.tsx (7 tests) 1400ms
+   ✓ PurchaseForm > quantity input updates the estimated total  437ms
+   ✓ PurchaseForm > AC-UI-04: disables the button while processing, then shows the receipt and refreshes inventory  306ms
+ ✓ |ui| tests/ui/session3.test.tsx (10 tests) 1963ms
+   ✓ OrderEventStatus > sends the order ID and the request key header, then shows pending and processed  646ms
+ ✓ |ui| tests/ui/app.test.tsx (10 tests) 2626ms
+   ✓ Starter shell > reports the health API result  615ms
+   ✓ AC-UI-02: search calls the Worker > sends the keyword to /api/books/search and renders exactly the returned books  418ms
+   ✓ Session 2: search mode and purchase in the App > after a purchase shows the receipt and re-reads the book and the list from the API  482ms
+
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Start at  11:33:05
+   Duration  7.46s (transform 2.50s, setup 7.86s, collect 4.00s, tests 7.93s, environment 10.68s, prepare 2.10s)
+

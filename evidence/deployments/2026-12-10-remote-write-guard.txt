@@ -1,0 +1,29 @@
+== before
+    "results": [
+      {
+        "stock_book1": 12,
+        "orders": 1,
+        "items": 1,
+        "events": 2
+      }
+== POST /api/orders
+HTTP/2 403 
+date: Thu, 10 Dec 2026 04:30:23 GMT
+content-type: application/json
+content-length: 89
+cache-control: no-store
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=op3ptC4xbdalVltZ6GNwWEPb5%2BSaUEPxtIpbOrxNuCiBx81lUDoyvunA9vX5RWiq2R2g8LBbhm64e5aTO9IxOdQ1UVFz9agVnFImZN6mmLRMcNF8G9WzsHGX%2FPU0QsWhoXCnbXqcXAFdIqKSpiC6XAplbG3AXv8QM6OOqEGZiui9OH9TKlE%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a6798391c86b099f-HKG
+alt-svc: h3=":443"; ma=86400
+
+{"error":{"code":"WRITES_DISABLED","message":"Purchases and other writes are disabled."}}
+== after
+    "results": [
+      {
+        "stock_book1": 12,
+        "orders": 1,
+        "items": 1,
+        "events": 2
+      }

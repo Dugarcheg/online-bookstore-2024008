@@ -1,0 +1,108 @@
+
+ ⛅️ wrangler 4.172.1
+────────────────────
+Resource location: remote 
+
+Migrations to be applied:
+┌───────────────────────────┐
+│ name                      │
+├───────────────────────────┤
+│ 0001_initial.sql          │
+├───────────────────────────┤
+│ 0002_fts.sql              │
+├───────────────────────────┤
+│ 0003_outbox.sql           │
+├───────────────────────────┤
+│ 0004_event_processing.sql │
+├───────────────────────────┤
+│ 0005_courses.sql          │
+└───────────────────────────┘
+? About to apply 5 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on remote database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 11 commands in 1.43ms
+┌───────────────────────────┬────────┐
+│ name                      │ status │
+├───────────────────────────┼────────┤
+│ 0001_initial.sql          │ ✅     │
+├───────────────────────────┼────────┤
+│ 0002_fts.sql              │ 🕒️    │
+├───────────────────────────┼────────┤
+│ 0003_outbox.sql           │ 🕒️    │
+├───────────────────────────┼────────┤
+│ 0004_event_processing.sql │ 🕒️    │
+├───────────────────────────┼────────┤
+│ 0005_courses.sql          │ 🕒️    │
+└───────────────────────────┴────────┘
+🌀 Executing on remote database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 6 commands in 0.88ms
+┌───────────────────────────┬────────┐
+│ name                      │ status │
+├───────────────────────────┼────────┤
+│ 0001_initial.sql          │ ✅     │
+├───────────────────────────┼────────┤
+│ 0002_fts.sql              │ ✅     │
+├───────────────────────────┼────────┤
+│ 0003_outbox.sql           │ 🕒️    │
+├───────────────────────────┼────────┤
+│ 0004_event_processing.sql │ 🕒️    │
+├───────────────────────────┼────────┤
+│ 0005_courses.sql          │ 🕒️    │
+└───────────────────────────┴────────┘
+🌀 Executing on remote database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 13 commands in 2.61ms
+┌───────────────────────────┬────────┐
+│ name                      │ status │
+├───────────────────────────┼────────┤
+│ 0001_initial.sql          │ ✅     │
+├───────────────────────────┼────────┤
+│ 0002_fts.sql              │ ✅     │
+├───────────────────────────┼────────┤
+│ 0003_outbox.sql           │ ✅     │
+├───────────────────────────┼────────┤
+│ 0004_event_processing.sql │ 🕒️    │
+├───────────────────────────┼────────┤
+│ 0005_courses.sql          │ 🕒️    │
+└───────────────────────────┴────────┘
+🌀 Executing on remote database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 3 commands in 0.49ms
+┌───────────────────────────┬────────┐
+│ name                      │ status │
+├───────────────────────────┼────────┤
+│ 0001_initial.sql          │ ✅     │
+├───────────────────────────┼────────┤
+│ 0002_fts.sql              │ ✅     │
+├───────────────────────────┼────────┤
+│ 0003_outbox.sql           │ ✅     │
+├───────────────────────────┼────────┤
+│ 0004_event_processing.sql │ ✅     │
+├───────────────────────────┼────────┤
+│ 0005_courses.sql          │ 🕒️    │
+└───────────────────────────┴────────┘
+🌀 Executing on remote database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 4 commands in 0.65ms
+┌───────────────────────────┬────────┐
+│ name                      │ status │
+├───────────────────────────┼────────┤
+│ 0001_initial.sql          │ ✅     │
+├───────────────────────────┼────────┤
+│ 0002_fts.sql              │ ✅     │
+├───────────────────────────┼────────┤
+│ 0003_outbox.sql           │ ✅     │
+├───────────────────────────┼────────┤
+│ 0004_event_processing.sql │ ✅     │
+├───────────────────────────┼────────┤
+│ 0005_courses.sql          │ ✅     │
+└───────────────────────────┴────────┘
+
+ ⛅️ wrangler 4.172.1
+────────────────────
+Resource location: remote 
+
+✅ No migrations to apply!

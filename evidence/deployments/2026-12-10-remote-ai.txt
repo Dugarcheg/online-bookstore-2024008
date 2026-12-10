@@ -1,0 +1,64 @@
+== semantic
+HTTP/2 200 
+date: Thu, 10 Dec 2026 04:31:07 GMT
+content-type: application/json
+content-length: 1698
+cache-control: no-store
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=EHJ6rtFJqXHWyX8G2Q5yyfo8nPUA0FDdBu6wPKjj2RPKJn0u%2FuzNM1MuQoeVV2wOiacGLSR%2FP70fRi%2FmT8SV5q%2B3NR5sMJa%2FQrEWBE%2FDkPtudXWz3obq8ggmw7OKJrIfc7IxAG%2BEiu5Qr7gmhbrNXMqiB8nKYTZmWwiiEmky%2F8nxw28gQfQ%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a679849f9c680f30-HKG
+alt-svc: h3=":443"; ma=86400
+
+{"books":[{"id":1,"title":"Database Basics","author":"Anna Lee","description":"Introductory text on relational databases.","priceCents":3500,"stock":12,"score":0.7487192},{"id":12,"title":"Database Recipes","author":"The Database Team","description":"Short solutions to common database tasks.","priceCents":3100,"stock":15,"score":0.7451415},{"id":3,"title":"Relational Database Design","author":"Carla Diaz","description":"Normalization from 1NF to BCNF.","priceCents":4200,"stock":8,"score":0.70982265},{"id":7,"title":"SQL for Database Beginners","author":"Grace Ho","description":"First steps with SELECT and JOIN.","priceCents":2900,"stock":20,"score":0.6924697},{"id":4,"title":"database tuning handbook","author":"Dmitri Ivanov","description":"Indexes, query plans and performance.","priceCents":3900,"stock":0,"score":0.66627485},{"id":10,"title":"Database Migrations at Scale","author":"Jamal Brown","description":"Evolving schemas safely.","priceCents":5200,"stock":2,"score":0.66474146},{"id":6,"title":"Database Security in Practice","author":"Farid Khan","description":"Access control and SQL injection defence.","priceCents":4500,"stock":7,"score":0.66136336},{"id":11,"title":"Practical Data Engineering","author":"Database Research Group","description":"Pipelines and batch processing.","priceCents":5500,"stock":9,"score":0.6538894},{"id":5,"title":"Distributed Database Patterns","author":"Elena Petrova","description":"Replication, sharding and consistency.","priceCents":6100,"stock":3,"score":0.63257855},{"id":2,"title":"Advanced Database Systems","author":"Brian Kim","description":"Query processing, transactions and recovery.","priceCents":5900,"stock":5,"score":0.62957}]}
+== recommendation
+HTTP/2 200 
+date: Thu, 10 Dec 2026 04:31:20 GMT
+content-type: application/json
+content-length: 208
+cache-control: no-store
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4ivD%2BP7Jt5oTRat5YKOWVpxTpywCQef27f1jftXzKFSPLKNwhWsaY3WOTACfPB%2BQ%2BoJRFJMF5%2Fiqh22xxS7hDV431NA%2FS8bqzBSyJjoRhgtaTTlr3Mcq6ls%2B2vP1G8vo%2BZc6a%2Bzq4w1W6nDW9W8W3z4CDVYunB6ouydS6VKqm79z85JVFKY%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a67984efcf5937d3-HKG
+alt-svc: h3=":443"; ma=86400
+
+{"answer":"Verified books related to your question.","books":[{"id":7,"title":"SQL for Database Beginners","author":"Grace Ho","description":"First steps with SELECT and JOIN.","priceCents":2900,"stock":20}]}
+== rate limit: 11 requests in a row (limit 10 per 60 s)
+request 1: 200
+request 2: 200
+request 3: 200
+request 4: 200
+request 5: 200
+request 6: 200
+request 7: 200
+request 8: 200
+request 9: 200
+request 10: 200
+request 11: 200
+== rate limit retry: 25 requests, 0.3 s apart
+request 1: 200 06:56:45
+request 2: 200 06:56:47
+request 3: 200 06:56:49
+request 4: 200 06:56:50
+request 5: 200 06:56:52
+request 6: 200 06:56:54
+request 7: 200 06:56:55
+request 8: 200 06:56:57
+request 9: 200 06:56:59
+request 10: 200 06:57:00
+request 11: 200 06:57:02
+request 12: 429 06:57:04
+request 13: 429 06:57:04
+request 14: 429 06:57:05
+request 15: 429 06:57:05
+request 16: 429 06:57:06
+request 17: 429 06:57:06
+request 18: 429 06:57:07
+request 19: 429 06:57:07
+request 20: 200 06:57:08
+request 21: 429 06:57:09
+request 22: 429 06:57:10
+request 23: 429 06:57:10
+request 24: 429 06:57:10
+request 25: 429 06:57:11

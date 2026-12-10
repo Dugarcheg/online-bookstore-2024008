@@ -1,0 +1,132 @@
+== HEAD /
+HTTP/2 200 
+date: Thu, 10 Dec 2026 04:28:20 GMT
+content-type: text/html
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+== HEAD /styles.css
+HTTP/2 200 
+date: Thu, 10 Dec 2026 04:28:20 GMT
+content-type: text/css
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+== HEAD /assets/app.js
+HTTP/2 200 
+date: Thu, 10 Dec 2026 04:28:20 GMT
+content-type: text/javascript
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+== GET /api/health
+HTTP/2 200 
+date: Thu, 10 Dec 2026 04:28:28 GMT
+content-type: application/json
+content-length: 22
+cache-control: no-store
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4aRBrq8Ag11UUUswhJ6bclnZtVUovQTWmda5NIy3td5Rq6OXnLCNCOripcEGiT95S1yd%2BVfsfw1BPP3CTKIDQ640zMsWQLjdySU72WpTKPc0Zakk2WPnmt3F43gt1HNhGsNXYkRJl1fn22oc0qNw43YoKf7dfNvBmBjzTPgMhREzH6EB0bg%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a67980c47fb1ae9e-HKG
+alt-svc: h3=":443"; ma=86400
+
+{"status":"ok","d1":1}
+== GET /api/books/1
+HTTP/2 200 
+date: Thu, 10 Dec 2026 04:28:28 GMT
+content-type: application/json
+content-length: 282
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=y81RDpEJB2%2FDBXVZ1d63DUmT6UEs7%2FBr6rCc6eNWFlQBqBHQaBv5MmRcDlgkIKvrEhlwsyTuLCIQLOMsmHK0sdgoAw%2F30DLDYXnUnyG9dkBEwLljgQdJDYwJUFxhlY69D5EitM1Q%2BNW%2Bn9A13hzlWIRKxxkQCgmoShMDzHQkHmSfPQ5UxBQ%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a67980c62889c619-HKG
+alt-svc: h3=":443"; ma=86400
+
+{"id":1,"category_id":1,"title":"Database Basics","author":"Anna Lee","description":"Introductory text on relational databases.","isbn":"9780000000011","price_cents":3500,"stock":12,"published_date":"2021-03-01","created_at":"2026-12-10 04:01:13","updated_at":"2026-12-10 04:01:13"}
+== GET /api/books/search?q=database
+HTTP/2 200 
+date: Thu, 10 Dec 2026 04:28:28 GMT
+content-type: application/json
+content-length: 1144
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=H3shZ9X6UiCvNGEb%2FYD47lW3zsE8bXb2rBKtRcqxyg6quh4C5WCpLEaDcWHWvPBbUiyzQNcGOqChDKDHQGOj7dtAfSkHrlaeDKun4ADjVJJ7eN2qkUmBk%2BAUXUrqQ6iDOzFHsKr6%2F9Z1Kbz5Rf31laIhNHds7Ea1OGh6gXcZ5pSjJ8%2Fp0j8%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a67980c7e9dc383f-HKG
+alt-svc: h3=":443"; ma=86400
+
+[{"id":2,"title":"Advanced Database Systems","author":"Brian Kim","price_cents":5900,"stock":5,"category_id":1},{"id":1,"title":"Database Basics","author":"Anna Lee","price_cents":3500,"stock":12,"category_id":1},{"id":10,"title":"Database Migrations at Scale","author":"Jamal Brown","price_cents":5200,"stock":2,"category_id":1},{"id":12,"title":"Database Recipes","author":"The Database Team","price_cents":3100,"stock":15,"category_id":1},{"id":6,"title":"Database Security in Practice","author":"Farid Khan","price_cents":4500,"stock":7,"category_id":1},{"id":4,"title":"database tuning handbook","author":"Dmitri Ivanov","price_cents":3900,"stock":0,"category_id":1},{"id":5,"title":"Distributed Database Patterns","author":"Elena Petrova","price_cents":6100,"stock":3,"category_id":1},{"id":9,"title":"Graph Database Modeling","author":"Ines Silva","price_cents":4700,"stock":6,"category_id":1},{"id":8,"title":"NoSQL vs Relational Database","author":"Hiro Tanaka","price_cents":3300,"stock":4,"category_id":1},{"id":11,"title":"Practical Data Engineering","author":"Database Research Group","price_cents":5500,"stock":9,"category_id":2}]
+== GET /api/books/search?q=database&mode=fts
+HTTP/2 200 
+date: Thu, 10 Dec 2026 04:28:29 GMT
+content-type: application/json
+content-length: 1125
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=GUl4PR7iTz1WOHQ2ZawSPRIkmBTGe1HHGFpMzoirJozLeWT8%2FKdokY3N%2F20l8DkA2cDJVuYoiz4D1zQA8612%2B6E7B9iSrK%2BknhmQTfZhDp557acqNxNvqeqJdzRPbeVVbhXtR3q1QgWjl2p7jwYa0NYgcrfxyLQjguTnNBvOPtEYiVBV6x8%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a67980c9aad88a4c-HKG
+alt-svc: h3=":443"; ma=86400
+
+[{"id":12,"title":"Database Recipes","author":"The Database Team","price_cents":3100,"stock":15,"category_id":1},{"id":1,"title":"Database Basics","author":"Anna Lee","price_cents":3500,"stock":12,"category_id":1},{"id":2,"title":"Advanced Database Systems","author":"Brian Kim","price_cents":5900,"stock":5,"category_id":1},{"id":3,"title":"Relational Database Design","author":"Carla Diaz","price_cents":4200,"stock":8,"category_id":1},{"id":4,"title":"database tuning handbook","author":"Dmitri Ivanov","price_cents":3900,"stock":0,"category_id":1},{"id":5,"title":"Distributed Database Patterns","author":"Elena Petrova","price_cents":6100,"stock":3,"category_id":1},{"id":9,"title":"Graph Database Modeling","author":"Ines Silva","price_cents":4700,"stock":6,"category_id":1},{"id":6,"title":"Database Security in Practice","author":"Farid Khan","price_cents":4500,"stock":7,"category_id":1},{"id":7,"title":"SQL for Database Beginners","author":"Grace Ho","price_cents":2900,"stock":20,"category_id":1},{"id":8,"title":"NoSQL vs Relational Database","author":"Hiro Tanaka","price_cents":3300,"stock":4,"category_id":1}]
+== GET /api/books/999999
+HTTP/2 404 
+date: Thu, 10 Dec 2026 04:28:29 GMT
+content-type: application/json
+content-length: 63
+cache-control: no-store
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=R6ZlxBzkhB7TV4prMYleG%2ByJYqEW%2FFLxYaY4rwHg3TklEE9tMm81evjCoUaFENSTFT1WIXdyFVCcGPlqt1VROwToQ5LTOiDnLR45cgGdJF9tdbw%2Bhd0%2BJKUvQ%2BPDlVo2rWkwOcjdU4HslFsxrd5Bm7Bi7qdVqwP73GlkvJXY8zThfzX5zrs%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a67980cb6c4b9b48-HKG
+alt-svc: h3=":443"; ma=86400
+
+{"error":{"code":"BOOK_NOT_FOUND","message":"Book not found."}}
+== GET /api/courses/1/books
+HTTP/2 200 
+date: Thu, 10 Dec 2026 04:28:29 GMT
+content-type: application/json
+content-length: 216
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=7DB4BvGxIkeRMIiklIopJYaPQjovmeuuCEhOtH%2Bbsw1gBYDjIldpuQ%2BujOz8vOP3jF%2FndGgNprWbZJb5Yc4%2BngtMZ98RcLcNk%2BD2fBJsjLbUlfirsG%2Fff7YMITv1NwWr3Ihw30R8HOyJ%2FzfsqULR%2B1Vzhzl3hSjfF2R7LiC%2Ftouu461gVHE%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a67980cd4beeb467-HKG
+alt-svc: h3=":443"; ma=86400
+
+{"books":[{"id":1,"title":"Database Basics","author":"Anna Lee","priceCents":3500,"stock":12,"required":1},{"id":7,"title":"SQL for Database Beginners","author":"Grace Ho","priceCents":2900,"stock":20,"required":1}]}
+== GET /api/courses/99999/books
+HTTP/2 404 
+date: Thu, 10 Dec 2026 04:28:29 GMT
+content-type: application/json
+content-length: 67
+cache-control: no-store
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Q7e41GoecZ8uG9epQ3RdlyUqsoSjbrAtU34oYRfA1NG0k18x%2BFXi2g12Q4a%2BWvWXuvVDPFfiyl1%2F7c4G%2B07eVT7R9sQS7IVbUOGogYUQJtkk4xDl1%2BgJ3QxbiWpVU1VV%2BDoCKsbuc3w93BDemcGB2WB10ziTJbs6o%2F%2F0gyNyB3%2BM97657f4%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a67980cf1b22c896-HKG
+alt-svc: h3=":443"; ma=86400
+
+{"error":{"code":"COURSE_NOT_FOUND","message":"Course not found."}}
+== GET /api/books (count)
+books: 17
+== order status, wrong key and missing order
+HTTP/2 404 
+date: Thu, 10 Dec 2026 04:29:15 GMT
+content-type: application/json
+content-length: 65
+cache-control: no-store
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=e7qvkPKol%2BjaEmt5bH3UGTIpfGTnxvJYWfpRb6u6gTFIVGt2myOg9GTlLGejP2x%2BzG%2BRTvF%2BaDZYjc9I7WFpZ1X6oBBZ5gEE7EP%2F1zh8ylMLGvRoFqJo%2BN8mTnWgHJeovHdfeGNGRoNJn%2FDjwu4Q8WeWtMsJjQLtoWED%2BK3yUAkcmLNxiYU%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a67981e8dd648491-HKG
+alt-svc: h3=":443"; ma=86400
+
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+HTTP/2 404 
+date: Thu, 10 Dec 2026 04:29:24 GMT
+content-type: application/json
+content-length: 65
+cache-control: no-store
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ZvkLI%2FFCsOtwZZbgtuPm%2FnRGO0m1EKAKqrBA2Hn%2Bj%2FP3kslgPJPvqSZgLIsYH5Z2hK6t6Eb5T%2FJLNaZueHsXeoLBIv1TQ1xG6g3jvzRizyVlO7%2Bms%2BwUQ4Qzu%2BhINDrja1QCNV0emI3qxIGKg2mdQ9Nc6078G0XzuMIkYsmZfCzFLopqrvE%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a67982212a325dec-HKG
+alt-svc: h3=":443"; ma=86400
+
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}

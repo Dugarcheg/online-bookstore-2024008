@@ -1,0 +1,359 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.172.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "title": "Database Basics",
+        "stock": 12
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+== POST /api/orders (first)
+HTTP/1.1 201 Created
+Content-Length: 72
+Content-Type: application/json
+Cache-Control: no-store
+
+{"orderId":8,"bookId":1,"qty":1,"unitPriceCents":3500,"totalCents":3500}
+== POST /api/orders (same key, same body)
+HTTP/1.1 200 OK
+Content-Length: 72
+Content-Type: application/json
+Cache-Control: no-store
+
+{"orderId":8,"bookId":1,"qty":1,"unitPriceCents":3500,"totalCents":3500}
+order id: 8
+
+ ⛅️ wrangler 4.50.0 (update available 4.172.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "title": "Database Basics",
+        "stock": 11
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.172.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "order_id": 8,
+        "book_id": 1,
+        "quantity": 1,
+        "unit_price_cents": 3500,
+        "total_cents": 3500
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.172.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "orders_with_key": 1
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.172.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 9,
+        "order_id": 8,
+        "event_type": "order.created",
+        "published_at": "2026-12-10 03:42:44",
+        "processed_at": "2026-12-10 03:42:49"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+== GET status with the right key / a wrong key
+HTTP/1.1 200 OK
+Content-Length: 22
+Content-Type: application/json
+Cache-Control: no-store
+
+{"status":"processed"}
+HTTP/1.1 404 Not Found
+Content-Length: 65
+Content-Type: application/json
+Cache-Control: no-store
+
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+HTTP/1.1 404 Not Found
+Content-Length: 65
+Content-Type: application/json
+Cache-Control: no-store
+
+{"error":{"code":"ORDER_NOT_FOUND","message":"Order not found."}}
+== Queue idempotency (Demo 1)
+
+ ⛅️ wrangler 4.50.0 (update available 4.172.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "event_id": 3,
+        "processed_at": "2026-12-10 02:14:53"
+      },
+      {
+        "event_id": 4,
+        "processed_at": "2026-12-10 02:14:53"
+      },
+      {
+        "event_id": 5,
+        "processed_at": "2026-12-10 02:14:53"
+      },
+      {
+        "event_id": 6,
+        "processed_at": "2026-12-10 02:14:53"
+      },
+      {
+        "event_id": 7,
+        "processed_at": "2026-12-10 02:13:25"
+      },
+      {
+        "event_id": 8,
+        "processed_at": "2026-12-10 02:47:25"
+      },
+      {
+        "event_id": 9,
+        "processed_at": "2026-12-10 03:42:49"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.172.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "day": "2026-12-08",
+        "book_id": 2,
+        "qty_sold": 2
+      },
+      {
+        "day": "2026-12-08",
+        "book_id": 7,
+        "qty_sold": 1
+      },
+      {
+        "day": "2026-12-08",
+        "book_id": 12,
+        "qty_sold": 1
+      },
+      {
+        "day": "2026-12-08",
+        "book_id": 13,
+        "qty_sold": 1
+      },
+      {
+        "day": "2026-12-10",
+        "book_id": 1,
+        "qty_sold": 1
+      },
+      {
+        "day": "2026-12-10",
+        "book_id": 2,
+        "qty_sold": 1
+      },
+      {
+        "day": "2026-12-10",
+        "book_id": 7,
+        "qty_sold": 2
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.172.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "day": "2026-12-07",
+        "book_id": 1,
+        "actual_qty": 2
+      },
+      {
+        "day": "2026-12-08",
+        "book_id": 2,
+        "actual_qty": 2
+      },
+      {
+        "day": "2026-12-08",
+        "book_id": 7,
+        "actual_qty": 1
+      },
+      {
+        "day": "2026-12-08",
+        "book_id": 12,
+        "actual_qty": 1
+      },
+      {
+        "day": "2026-12-08",
+        "book_id": 13,
+        "actual_qty": 1
+      },
+      {
+        "day": "2026-12-10",
+        "book_id": 1,
+        "actual_qty": 1
+      },
+      {
+        "day": "2026-12-10",
+        "book_id": 2,
+        "actual_qty": 1
+      },
+      {
+        "day": "2026-12-10",
+        "book_id": 7,
+        "actual_qty": 2
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.50.0 (update available 4.172.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 1 command executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "event_type": "created",
+        "published_at": "null",
+        "processed_at": "null"
+      },
+      {
+        "id": 2,
+        "order_id": 1,
+        "event_type": "paid",
+        "published_at": "null",
+        "processed_at": "null"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
