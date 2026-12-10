@@ -2,6 +2,7 @@ import {useRef, useState, type FormEvent} from 'react';
 import {ApiError, purchase} from '../api';
 import {formatPrice} from '../format';
 import type {Book, Purchase, Receipt} from '../types';
+import {OrderEventStatus} from './OrderEventStatus';
 import {OrderReceipt} from './OrderReceipt';
 
 type Props = {book: Book; customerId: number; onPurchased: () => Promise<void>; onPendingChange: (pending: boolean) => void};
@@ -15,6 +16,8 @@ export function PurchaseForm({book, customerId, onPurchased, onPendingChange}: P
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [receipt, setReceipt] = useState<Receipt | null>(null);
+  // specs/003-events-recommendation FR-UI-08: the original key of the successful purchase (not a new key).
+  const [receiptKey, setReceiptKey] = useState('');
   const [unresolved, setUnresolved] = useState(false);
   const pendingPurchase = useRef<Purchase | null>(null);
   const inFlight = useRef(false);
@@ -55,6 +58,7 @@ export function PurchaseForm({book, customerId, onPurchased, onPendingChange}: P
     try {
       const result = await purchase(input);
       setReceipt(result);
+      setReceiptKey(input.requestKey);
       clearIntent();
       await refreshInventory();
     } catch (err) {
@@ -93,5 +97,6 @@ export function PurchaseForm({book, customerId, onPurchased, onPendingChange}: P
       {error && <p role="alert">{error}</p>}
     </form>
     {receipt && <OrderReceipt receipt={receipt} />}
+    {receipt && receiptKey && <OrderEventStatus key={receipt.orderId} orderId={receipt.orderId} requestKey={receiptKey} />}
   </section>;
 }
