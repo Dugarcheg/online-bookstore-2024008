@@ -1,0 +1,7 @@
+== beginner books for learning databases
+[(1, 0.827), (12, 0.751), (3, 0.719), (4, 0.7), (9, 0.692), (7, 0.683), (11, 0.674), (13, 0.671), (16, 0.668), (10, 0.658)]
+== Books about financial reporting
+[]
+== RAG off-topic
+{"answer":"No relevant verified books found.","books":[]}== rate limit: 12 requests
+200 200 200 200 200 200 200 429 429 429 429 429 

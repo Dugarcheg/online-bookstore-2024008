@@ -1,0 +1,23 @@
+
+> online-bookstore-capstone@0.1.0 test:ui
+> vitest run --config vitest.config.ts --project ui
+
+
+ RUN  v3.2.4 /home/dugar/Projects/online-bookstore-2024008
+
+ ✓ |ui| tests/ui/OrderReceipt.test.tsx (1 test) 287ms
+ ✓ |ui| tests/ui/KeywordSearch.test.tsx (3 tests) 561ms
+   ✓ submits the entered keyword  444ms
+ ✓ |ui| tests/ui/PurchaseForm.test.tsx (7 tests) 980ms
+   ✓ PurchaseForm > quantity input updates the estimated total  383ms
+ ✓ |ui| tests/ui/session3.test.tsx (10 tests) 1455ms
+   ✓ OrderEventStatus > sends the order ID and the request key header, then shows pending and processed  428ms
+ ✓ |ui| tests/ui/app.test.tsx (10 tests) 2037ms
+   ✓ Starter shell > reports the health API result  414ms
+   ✓ Session 2: search mode and purchase in the App > locks navigation while a purchase result is uncertain  487ms
+
+ Test Files  5 passed (5)
+      Tests  31 passed (31)
+   Start at  10:38:45
+   Duration  6.68s (transform 1.14s, setup 5.46s, collect 1.58s, tests 5.32s, environment 11.73s, prepare 1.34s)
+

@@ -1,0 +1,83 @@
+
+ ⛅️ wrangler 4.50.0 (update available 4.172.1)
+──────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database DB (9eb959ed-2983-40a4-96dd-4861092ecdd6) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 2 commands executed successfully.
+[
+  {
+    "results": [
+      {
+        "id": 3,
+        "order_id": 2,
+        "published_at": "2026-12-10 02:14:48",
+        "processed_at": "2026-12-10 02:14:53"
+      },
+      {
+        "id": 4,
+        "order_id": 3,
+        "published_at": "2026-12-10 02:14:48",
+        "processed_at": "2026-12-10 02:14:53"
+      },
+      {
+        "id": 5,
+        "order_id": 4,
+        "published_at": "2026-12-10 02:14:48",
+        "processed_at": "2026-12-10 02:14:53"
+      },
+      {
+        "id": 6,
+        "order_id": 5,
+        "published_at": "2026-12-10 02:14:48",
+        "processed_at": "2026-12-10 02:14:53"
+      },
+      {
+        "id": 7,
+        "order_id": 6,
+        "published_at": "2026-12-10 02:13:20",
+        "processed_at": "2026-12-10 02:13:25"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  },
+  {
+    "results": [
+      {
+        "day": "2026-12-08",
+        "book_id": 2,
+        "qty_sold": 2
+      },
+      {
+        "day": "2026-12-08",
+        "book_id": 7,
+        "qty_sold": 1
+      },
+      {
+        "day": "2026-12-08",
+        "book_id": 12,
+        "qty_sold": 1
+      },
+      {
+        "day": "2026-12-08",
+        "book_id": 13,
+        "qty_sold": 1
+      },
+      {
+        "day": "2026-12-10",
+        "book_id": 7,
+        "qty_sold": 2
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]

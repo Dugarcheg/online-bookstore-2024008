@@ -1,0 +1,69 @@
+== database
+LIKE: [2, 1, 10, 12, 6, 4, 5, 9, 8, 11]
+FTS5: [12, 1, 2, 3, 4, 5, 9, 6, 7, 8]
+SEMANTIC (id score title):
+  1 0.774 Database Basics
+  12 0.765 Database Recipes
+  11 0.727 Practical Data Engineering
+  2 0.698 Advanced Database Systems
+  4 0.688 database tuning handbook
+  3 0.683 Relational Database Design
+  7 0.68 SQL for Database Beginners
+  8 0.678 NoSQL vs Relational Database
+  9 0.678 Graph Database Modeling
+  10 0.661 Database Migrations at Scale
+== SQL
+LIKE: [8, 7]
+FTS5: [7]
+SEMANTIC (id score title):
+  7 0.734 SQL for Database Beginners
+  12 0.729 Database Recipes
+  1 0.725 Database Basics
+  11 0.715 Practical Data Engineering
+  6 0.701 Database Security in Practice
+  2 0.694 Advanced Database Systems
+  4 0.691 database tuning handbook
+  3 0.674 Relational Database Design
+  10 0.661 Database Migrations at Scale
+  8 0.637 NoSQL vs Relational Database
+== beginner books for learning databases
+LIKE: []
+FTS5: []
+SEMANTIC (id score title):
+  1 0.827 Database Basics
+  12 0.751 Database Recipes
+  3 0.719 Relational Database Design
+  4 0.7 database tuning handbook
+  9 0.692 Graph Database Modeling
+  7 0.683 SQL for Database Beginners
+  11 0.674 Practical Data Engineering
+  13 0.671 Time-Series Database Guide
+  16 0.668 Algorithms Illustrated
+  10 0.658 Database Migrations at Scale
+== How to organize data
+LIKE: []
+FTS5: []
+SEMANTIC (id score title):
+  1 0.698 Database Basics
+  12 0.676 Database Recipes
+  11 0.674 Practical Data Engineering
+  7 0.647 SQL for Database Beginners
+  13 0.643 Time-Series Database Guide
+  16 0.639 Algorithms Illustrated
+  5 0.637 Distributed Database Patterns
+  9 0.626 Graph Database Modeling
+  8 0.626 NoSQL vs Relational Database
+  3 0.616 Relational Database Design
+== Books about financial reporting
+LIKE: []
+FTS5: []
+SEMANTIC (id score title):
+  13 0.601 Time-Series Database Guide
+  1 0.561 Database Basics
+  4 0.543 database tuning handbook
+  12 0.529 Database Recipes
+  2 0.511 Advanced Database Systems
+  16 0.51 Algorithms Illustrated
+  3 0.505 Relational Database Design
+== RAG
+{"answer":"Verified books related to your question.","books":[{"id":7,"title":"SQL for Database Beginners","author":"Grace Ho","description":"First steps with SELECT and JOIN.","priceCents":2900,"stock":17},{"id":1,"title":"Database Basics","author":"Anna Lee","description":"Introductory text on relational databases.","priceCents":3500,"stock":12}]}
