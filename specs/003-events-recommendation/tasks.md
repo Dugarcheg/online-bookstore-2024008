@@ -17,5 +17,5 @@ Status legend: [x] implemented and covered by an automated test that was run; [ 
 - [x] T313 Individual extension (spec 004: migration 0005, `sql/seed-extension.sql`, `src/routes/courses.ts`, `ExtensionPanel`)
 - [x] T314 Automated tests: unit (fake AI/Vectorize), integration (real local D1: events, order status, courses, AI routes), UI
 - [ ] T315 Wiki and evidence: real local queue run, cron `/__scheduled`, real AI/Vectorize queries, browser screenshots (Not run)
-- [ ] T316 Calibrate `SEMANTIC_MIN_SCORE` with real scores (Not run)
-- [ ] T317 Step 7: instructor-seeded fault exercise (`category_id`) and CHG for AC-EXT-06 (Not started)
+- [x] T316 Calibrate `SEMANTIC_MIN_SCORE` with real scores: 0.62 (docs/search-evaluation.md)
+- [x] T317 Step 7: instructor-seeded fault exercise (`category_id`) and CHG-006 for AC-EXT-06 (approval pending)

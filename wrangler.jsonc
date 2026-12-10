@@ -64,7 +64,7 @@
   "vars": {
     "WRITES_ENABLED": "false",
     "DEV_ROUTES": "false",
-    "SEMANTIC_MIN_SCORE": "0.5",
+    "SEMANTIC_MIN_SCORE": "0.62",
     "GENERATION_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   },
   "observability": {

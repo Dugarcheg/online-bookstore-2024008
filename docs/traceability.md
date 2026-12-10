@@ -2,6 +2,8 @@
 
 Add extension ACs according to the approved spec. Do not mark PASS until executed.
 
+Session 3 (2026-12-10): rows AC-UI-06..07, AC-EVT, AC-SEM, AC-RAG, AC-SEC, AC-EXT come from the student's runs at 6b9d68c (branch feature/003-events-recommendation): typecheck and build exit 0, unit 24/24, ui 31/31, integration exit 0, plus manual local Queue/cron checks. AI rows are tested with fakes; real Workers AI/Vectorize results are recorded separately.
+
 Session 2 (2026-12-08): the filled rows come from the student's own runs of commit `848c776` (branch feature/002-purchase): typecheck and build exit 0, unit 1/1, ui 21/21, integration 56/56, plus the browser, curl and SQL checks in evidence/. Rows still marked "Not run" belong to later sessions.
 
 | AC | Spec | Migration / SQL | Worker / UI | Test / evidence | Last actual result |
@@ -31,19 +33,22 @@ Session 2 (2026-12-08): the filled rows come from the student's own runs of comm
 | AC-FTS-03 | 002 US2 (CHG-004) | - | src/routes/books.ts (default like) | fts.test.ts, books.test.ts; evidence/tests/2026-12-08-lab2-integration.txt | PASS 2026-12-08 at 848c776 (student machine, integration 56/56) |
 | AC-FTS-04 | 002 US2 (CHG-004) | - | src/routes/books.ts | fts.test.ts; evidence/tests/2026-12-08-lab2-integration.txt | PASS 2026-12-08 at 848c776 (student machine, integration 56/56) |
 | AC-FTS-05 | 002 US2 | - | buildFtsQuery | fts.test.ts; evidence/tests/2026-12-08-lab2-integration.txt | PASS 2026-12-08 at 848c776 (student machine, integration 56/56) |
-| AC-UI-06 | | | | | Not run |
-| AC-UI-07 | | | | | Not run |
-| AC-EVT-01 | | | | | Not run |
-| AC-EVT-02 | | | | | Not run |
-| AC-EVT-03 | | | | | Not run |
-| AC-EVT-04 | | | | | Not run |
-| AC-EVT-05 | | | | | Not run |
-| AC-SEM-01 | | | | | Not run |
-| AC-SEM-02 | | | | | Not run |
-| AC-RAG-01 | | | | | Not run |
-| AC-RAG-02 | | | | | Not run |
-| AC-RAG-03 | | | | | Not run |
-| AC-SEC-01 | | | | | Not run |
-| AC-EXT-01 | | | | | Not run |
-| AC-EXT-02 | | | | | Not run |
-| AC-EXT-03 | | | | | Not run |
+| AC-UI-06 | 003 US1, US2 | - | OrderEventStatus, SemanticSearch, PurchaseForm (original key) | tests/ui/session3.test.tsx; evidence/tests/2026-12-10-session3-ui.txt | PASS 2026-12-10 at 6b9d68c (student machine, ui 31/31, mocked fetch). Browser: Not run |
+| AC-UI-07 | 003 US3 | - | RecommendationPanel (D1 cards, View Book, 503/429 text) | tests/ui/session3.test.tsx; evidence/tests/2026-12-10-session3-ui.txt | PASS 2026-12-10 at 6b9d68c (student machine, ui 31/31, mocked fetch). Browser: Not run |
+| AC-EVT-01 | 003 FR-EVT-02, 03 | 0003 order_events.published_at | src/services/outbox.ts, src/routes/orders.ts (ctx.waitUntil) | tests/integration/events.test.ts; evidence/tests/2026-12-10-session3-integration.txt; manual run: order 6 published 02:13:20, processed 02:13:25 (local wrangler dev, real local Queue) | PASS 2026-12-10 at 6b9d68c (student machine, integration exit 0) and manual local Queue run 2026-12-10 |
+| AC-EVT-02 | 003 FR-EVT-05 | 0004 processed_events PK, sales_daily UPSERT | src/queue/consumer.ts (one D1 batch) | events.test.ts "same event delivered twice"; evidence/tests/2026-12-10-session3-integration.txt | PASS 2026-12-10 at 6b9d68c (student machine, integration exit 0) |
+| AC-EVT-03 | 003 FR-EVT-03, 05 | D1 batch rollback | outbox.ts (never throws), consumer.ts (rethrow → retry) | events.test.ts (failed send, simulated consumer failure via trigger); evidence/tests/2026-12-10-session3-integration.txt | PASS 2026-12-10 at 6b9d68c (student machine, integration exit 0) |
+| AC-EVT-04 | 003 FR-EVT-04 | idx_order_events_unpublished | drainOutbox, scheduled() | events.test.ts (drain, empty drain, flaky send); evidence/sql/2026-12-10-session3-outbox-drain.txt (events 3-6 recovered by /__scheduled) | PASS 2026-12-10 at 6b9d68c (student machine, integration exit 0) and manual cron run 2026-12-10 |
+| AC-EVT-05 | 003 FR-EVT-07 | orders.request_key | getOrderStatus (same 404) | tests/integration/order-status.test.ts; evidence/tests/2026-12-10-session3-integration.txt; manual curl: processed with key, 404 with wrong key | PASS 2026-12-10 at 6b9d68c (student machine, integration exit 0) |
+| AC-SEM-01 | 003 US2 | books (D1 hydration) | retrieval.ts, routes/semantic.ts | tests/unit/retrieval.test.ts, ai-routes.test.ts (fake AI/Vectorize); evidence/tests/2026-12-10-session3-unit.txt | PASS 2026-12-10 at 6b9d68c (student machine, unit 24/24, fakes). Real Workers AI + Vectorize: Not run |
+| AC-SEM-02 | 003 FR-SEM-03 | books | retrieval.ts (threshold, ID format, missing row) | retrieval.test.ts [2,999,1,invalid] → [2,1]; evidence/tests/2026-12-10-session3-unit.txt | PASS 2026-12-10 at 6b9d68c (student machine, unit 24/24, fakes) |
+| AC-RAG-01 | 003 FR-RAG-02 | - | recommendation.ts validateRecommendations | tests/unit/recommendation.test.ts (999 excluded, duplicates removed); evidence/tests/2026-12-10-session3-unit.txt | PASS 2026-12-10 at 6b9d68c (student machine, unit 24/24, fakes). Real model: Not run |
+| AC-RAG-02 | 003 FR-RAG-02 | books | recommendation.ts (D1 re-read after generation) | recommendation.test.ts RAG-T03, T04; evidence/tests/2026-12-10-session3-unit.txt | PASS 2026-12-10 at 6b9d68c (student machine, unit 24/24, fakes) |
+| AC-RAG-03 | 003 US3 | - | recommendation.ts (NO_MATCH, malformed JSON) | recommendation.test.ts RAG-T05, T06; evidence/tests/2026-12-10-session3-unit.txt | PASS 2026-12-10 at 6b9d68c (student machine, unit 24/24, fakes) |
+| AC-SEC-01 | 003 FR-SEC-01 | - | routes/ai-guard.ts, AI_LIMITER 10/60 s | tests/unit/ai-routes.test.ts (429, AI not called); evidence/tests/2026-12-10-session3-unit.txt | PASS 2026-12-10 at 6b9d68c (student machine, unit 24/24, fakes). Local limiter over HTTP: Not run |
+| AC-EXT-01 | 004 US1 | 0005 course_books | routes/courses.ts JOIN | tests/integration/courses.test.ts; evidence/tests/2026-12-10-session3-integration.txt; manual curl /api/courses/1/books | PASS 2026-12-10 at 6b9d68c (student machine, integration exit 0) |
+| AC-EXT-02 | 004 US1 | 0005 course_books (book 3 in courses 1 and 2) | routes/courses.ts | courses.test.ts; evidence/tests/2026-12-10-session3-integration.txt | PASS 2026-12-10 at 6b9d68c (student machine, integration exit 0) |
+| AC-EXT-03 | 004 FR-EXT-02 | PRIMARY KEY (course_id, book_id) | - | courses.test.ts (duplicate insert rejected, COUNT 1); evidence/tests/2026-12-10-session3-integration.txt | PASS 2026-12-10 at 6b9d68c (student machine, integration exit 0) |
+| AC-EXT-04 | 004 US1 | JOIN = API | routes/courses.ts, ExtensionPanel | courses.test.ts (API equals SQL JOIN); session3.test.tsx | PASS 2026-12-10 at 6b9d68c (student machine, integration exit 0) |
+| AC-EXT-05 | 004 US1 | courses | routes/courses.ts (404 COURSE_NOT_FOUND) | courses.test.ts; manual curl 99999 → 404 | PASS 2026-12-10 at 6b9d68c (student machine, integration exit 0) |
+| AC-EXT-06 | 004 CHG-006 | course_books.required | courses.ts `?all=true`, ExtensionPanel checkbox | courses.test.ts, session3.test.tsx | Not run on the student machine (Claude's run: courses 9/9, ui 31/31) |
