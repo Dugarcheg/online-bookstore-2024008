@@ -2,7 +2,7 @@
 
 **Feature Branch**: `004-university-textbook-store`
 **Created**: 2026-12-07
-**Status**: Revised 2026-12-10 for Session 3 (CHG-005: aligned with Session 3 Step 6-4/6-5); implemented on `feature/003-events-recommendation`, awaiting student approval
+**Status**: Revised 2026-12-10 for Session 3 (CHG-005: aligned with Session 3 Step 6-4/6-5); implemented in PR #3; approved by the student 2026-12-10 (CHG-005, CHG-006)
 **Input**: wiki/raw/proposal.md (moved from docs/llm-wiki/raw/ by CHG-002) (Lab 0 Step 11)
 
 ## Problem and Users
@@ -75,6 +75,6 @@ Cardinality: courses 1:N course_books, books 1:N course_books, so courses ↔ bo
 
 ### Session 2026-12-10 (CHG-005)
 
-- Q: Field names and AC numbering differ from Session 3 Step 6-4/6-5. → A (proposed): follow Session 3 (`course_code`, `course_name`, `required` 0/1, AC-EXT-01..05 as in the PDF). The Lab 1 draft is kept in git history and `wiki/raw/2026-12-07-spec-004-draft.md`.
-- Q: RESTRICT or CASCADE when a linked book is deleted? → A (proposed): RESTRICT for books, CASCADE for courses.
-- Q: Who creates links without authentication? → A (proposed): seed only.
+- Q: Field names and AC numbering differ from Session 3 Step 6-4/6-5. → A: follow Session 3 (`course_code`, `course_name`, `required` 0/1, AC-EXT-01..05 as in the PDF). The Lab 1 draft is kept in git history and `wiki/raw/2026-12-07-spec-004-draft.md`.
+- Q: RESTRICT or CASCADE when a linked book is deleted? → A: RESTRICT for books, CASCADE for courses.
+- Q: Who creates links without authentication? → A: seed only.

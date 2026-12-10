@@ -62,7 +62,7 @@
 - **New**: Session 3 Step 6-4/6-5 model and numbering: `courses(course_code UNIQUE, course_name)`, `course_books.required 0/1`, AC-EXT-01..05 as in the course document; links from seed only; migration `0005_courses.sql`.
 - **Reason**: the review checks the Session 3 acceptance criteria; one numbering avoids mismatches between spec, tests and demo.
 - **Impact**: spec 004, migration 0005, `sql/seed-extension.sql`, `src/routes/courses.ts`, `client/components/ExtensionPanel.tsx`, `tests/integration/courses.test.ts`, UI tests.
-- **Status**: proposed by Claude 2026-12-10, student approval pending.
+- **Status**: approved by the student 2026-12-10.
 
 ## CHG-006: Show required textbooks by default (2026-12-10)
 
@@ -72,4 +72,4 @@
 - **New requirement**: display required textbooks by default; `GET /api/courses/{id}/books?all=true` and the "Show all textbooks" checkbox show all (AC-EXT-06).
 - **Reason**: students find required textbooks faster.
 - **Impact**: spec 004 (AC-EXT-06, FR-EXT-06), `src/routes/courses.ts` (`AND (? = 1 OR cb.required = 1)`), `client/api.ts`, `ExtensionPanel`, integration and UI tests. AC-EXT-01/02/04 tests now use `?all=true`.
-- **Status**: proposed by Claude 2026-12-10, student approval pending.
+- **Status**: approved by the student 2026-12-10.
