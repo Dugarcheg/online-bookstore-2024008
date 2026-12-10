@@ -19,6 +19,8 @@ First ingest: 2026-12-07 (Lab 1 Step 9). Rules: WIKI-RULES.md.
 | [[semantic-search]] | Embeddings, Vectorize, D1 hydration, threshold calibration |
 | [[grounded-rag]] | Retrieval, generation, ID validation, D1 re-read |
 | [[individual-extension]] | Courses M:N, CHG-006, seeded fault exercise |
+| [[search-evaluation]] | LIKE vs FTS5 vs Vectorize: Precision@K, latency, query plans (Session 4) |
+| [[deployment-safety]] | Read-only demo, Time Travel, write guard, approximate rate limit (Session 4) |
 
 ## Sources ingested
 
@@ -44,3 +46,12 @@ First ingest: 2026-12-07 (Lab 1 Step 9). Rules: WIKI-RULES.md.
 | evidence/sql/2026-12-08-lab2-purchase-verification.txt | Step 9.4 queries 1-5 |
 | evidence/tests/2026-12-08-lab2-*.txt | unit, ui, integration, concurrency, negative-control logs |
 | evidence/browser/lab2-*.png | purchase + Network, receipt, sold out, retry |
+
+## Session 4 sources (student evidence, 2026-12-10, commit 366cad1)
+
+| Source | What it is |
+|---|---|
+| evidence/tests/2026-12-10-session4-*.txt | unit 32/32, ui 35/35, integration 89/89 |
+| evidence/sql/2026-12-10-session4-local-api.txt, -local-purchase.txt | Local API table, purchase, retry, queue and sales_daily SQL |
+| evidence/sql/2026-12-10-session4-search-eval.txt, .json, -query-plans.txt | Search evaluation and EXPLAIN QUERY PLAN |
+| evidence/deployments/2026-12-10-*.txt | Remote before-state, migrations, seed, demo index, deploy, smoke, write guard, AI and rate limit |

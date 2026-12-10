@@ -65,3 +65,13 @@ Source: raw/2026-12-07-curl-catalog-search.txt.
 - Fix: SQL files are passed with `--command=<sql>` in the test runner and tests.
 - `wrangler d1 execute --json` prints NULL as "null"; compare with `IS NULL` in SQL.
 - A green HTTP response is not proof: every integration test reads D1 directly. See [[concurrency-control]], [[database-transactions]].
+
+## Session 4 (2026-12-10, commit 366cad1, student machine)
+
+- typecheck and build exit 0; unit 32/32, ui 35/35, integration 89/89 (evidence/tests/2026-12-10-session4-*.txt).
+- New tests: purchase quantity validation (8), React cancellation and late responses (4), API regression table (11, includes route order: `/api/books/semantic` is not parsed as a book ID).
+- Concurrency 20/20 again; negative controls A 20 overselling, B 20 partial, C 20 correct.
+- Lessons:
+  - A trailing slash in `BASE_URL` made every smoke request go to `//api/...`, which bypassed `run_worker_first` and returned empty 404s; the Worker was fine. Check the exact URL before reading a failing smoke test.
+  - The remote rate limiter is approximate: one burst of 11 passed, another blocked from request 12.
+  - `sales_daily` vs the order aggregate differs only for seed order 1 (legacy events); compare read models only over events the consumer handles.

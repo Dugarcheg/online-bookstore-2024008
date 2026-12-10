@@ -102,3 +102,14 @@ Each entry: what was asked, what the AI produced, what I checked, what I changed
   - Claude's first seed change broke the Session 2 backfill test (courses inserted into a 0001-only schema); the extension seed moved to `sql/seed-extension.sql`.
   - During `wrangler dev` a keystroke in the dev terminal switched it to remote mode (remote D1); it was stopped and restarted locally. Whether any request reached the remote mode was not checked.
 - Step 7 (AI error analysis): the `category_id` query is an **instructor-seeded fault exercise**; no agent produced it in this project.
+
+## 2026-12-10 Session 4 (Lab 4, verify and release)
+
+- Tool: Claude (claude.ai project thread). OpenClaw main agent prompts of Session 4 (project selection, traceability, convergence, CI analysis, wiki ingest/lint): Not run.
+- Claude read the Session 4 guide and the repository at 96d4b90, ran the full suite in its own environment (unit 24/24, ui 31/31, integration 78/78 before changes), added tests, the search harness and the demo wrangler environment (commit 366cad1), and wrote the Session 4 documents. The student ran all checks, the search evaluation, every remote command and the deployment.
+- Errors and corrections during the session:
+  - Claude's first bundle path assumed `~/Downloads` in WSL; the browser saves to `/mnt/c/Users/Dugar/Downloads`.
+  - The new unit test imported Worker code under the DOM tsconfig and failed typecheck in Claude's environment; it was moved to tests/tsconfig.worker.json before handover.
+  - The student's first smoke run used `BASE_URL` with a trailing slash: all `//api/*` requests returned empty 404s from the asset layer. Re-run with the correct URL.
+  - The remote rate limit did not trigger on 11 quick requests; Claude checked the Cloudflare docs (approximate, per location) before recording it, and a second burst returned 429 from request 12.
+  - Claude labeled the search relevance before the run but already knew the Session 3 semantic results for "database"; recorded as a caveat in the evaluation.
