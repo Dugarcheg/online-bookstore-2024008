@@ -46,7 +46,7 @@ try {
   await symlink(join(root,'node_modules'),join(temp,'node_modules'),process.platform === 'win32' ? 'junction' : 'dir');
   // A fixed, local-only config: never inherit remote resources or .dev.vars.
   const config = JSON.parse(await readFile(join(root,'wrangler.jsonc'),'utf8'));
-  const local = {name:'bookstore-integration',main:'src/index.ts',compatibility_date:config.compatibility_date,assets:config.assets,d1_databases:[{binding:'DB',database_name:'bookstore-test',database_id:'00000000-0000-0000-0000-000000000001',migrations_dir:'migrations'}],ratelimits:config.ratelimits,vars:{WRITES_ENABLED:'false',DEV_ROUTES:'false',SEMANTIC_MIN_SCORE:'0.5'}};
+  const local = {name:'bookstore-integration',main:'src/index.ts',compatibility_date:config.compatibility_date,assets:config.assets,d1_databases:[{binding:'DB',database_name:'bookstore-test',database_id:'00000000-0000-0000-0000-000000000001',migrations_dir:'migrations'}],ratelimits:config.ratelimits,vars:{WRITES_ENABLED:'false',DEV_ROUTES:'false',SEMANTIC_MIN_SCORE:'0.5',GENERATION_MODEL:config.vars.GENERATION_MODEL}};
   // Lab 3 (specs/003-events-recommendation FR-TEST-01): no Queue, AI or Vectorize bindings here, so tests never reach
   // remote services. Without ORDER_QUEUE every publication fails and events stay in the outbox (recoverable publication).
   await writeFile(join(temp,'wrangler.json'),JSON.stringify(local));

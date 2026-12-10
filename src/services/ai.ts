@@ -2,7 +2,8 @@
 // Services depend on these small ports, so tests inject fakes and never call remote AI or Vectorize.
 export const EMBEDDING_MODEL = '@cf/baai/bge-small-en-v1.5';
 export const EMBEDDING_DIMENSIONS = 384;
-export const GENERATION_MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8';
+// Default only; the approved model is set by the GENERATION_MODEL var in wrangler.jsonc (checked with `wrangler ai models`).
+export const DEFAULT_GENERATION_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 
 export type ChatMessage = {role: 'system' | 'user'; content: string};
 export type AiPort = {
@@ -28,7 +29,9 @@ export function aiFromEnv(env: Env): AiPort {
       return vectors as number[][];
     },
     async generate(messages) {
-      const result = await env.AI.run(GENERATION_MODEL, {messages, max_tokens: 500}) as {response?: unknown};
+      const configured = (env as {GENERATION_MODEL?: unknown}).GENERATION_MODEL;
+      const model = (typeof configured === 'string' && configured.startsWith('@cf/') ? configured : DEFAULT_GENERATION_MODEL) as keyof AiModels;
+      const result = await (env.AI.run as (m: keyof AiModels, input: unknown) => Promise<unknown>)(model, {messages, max_tokens: 500}) as {response?: unknown};
       // Some models return already-parsed JSON in `response`; normalise to text.
       if (typeof result.response === 'string') return result.response;
       return result.response === undefined ? '' : JSON.stringify(result.response);

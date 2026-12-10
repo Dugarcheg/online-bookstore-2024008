@@ -20,7 +20,10 @@
   ],
   "queues": {
     "producers": [
-      { "binding": "ORDER_QUEUE", "queue": "bookstore-2024008-order-events" }
+      {
+        "binding": "ORDER_QUEUE",
+        "queue": "bookstore-2024008-order-events"
+      }
     ],
     "consumers": [
       {
@@ -37,18 +40,32 @@
     "remote": true
   },
   "vectorize": [
-    { "binding": "VECTORIZE", "index_name": "bookstore-2024008-books-dev", "remote": true }
+    {
+      "binding": "VECTORIZE",
+      "index_name": "bookstore-2024008-books-dev",
+      "remote": true
+    }
   ],
   "ratelimits": [
-    { "name": "AI_LIMITER", "namespace_id": "2024008", "simple": { "limit": 10, "period": 60 } }
+    {
+      "name": "AI_LIMITER",
+      "namespace_id": "2024008",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
   ],
   "triggers": {
-    "crons": ["*/5 * * * *"]
+    "crons": [
+      "*/5 * * * *"
+    ]
   },
   "vars": {
     "WRITES_ENABLED": "false",
     "DEV_ROUTES": "false",
-    "SEMANTIC_MIN_SCORE": "0.5"
+    "SEMANTIC_MIN_SCORE": "0.5",
+    "GENERATION_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   },
   "observability": {
     "enabled": true
