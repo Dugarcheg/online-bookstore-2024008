@@ -55,3 +55,11 @@
 - New tests: AC-FTS-03 (default mode unchanged), AC-FTS-04 (bad mode, 101 characters), 48/49-byte LIKE boundary (ASCII and Cyrillic).
 - Approved by: student, 2026-12-08 (together with specs/002-purchase/spec.md).
 - Status: approved; implementation on branch `feature/002-purchase` (tasks T005, T010).
+
+## CHG-005: Align the individual extension spec with Session 3 (2026-12-10)
+
+- **Previous**: `specs/004-university-textbook-store` Lab 1 draft: `courses(code, title, term)`, `course_books.requirement TEXT`, AC-EXT-01..05 in its own numbering, staff POST links and a reverse lookup endpoint.
+- **New**: Session 3 Step 6-4/6-5 model and numbering: `courses(course_code UNIQUE, course_name)`, `course_books.required 0/1`, AC-EXT-01..05 as in the course document; links from seed only; migration `0005_courses.sql`.
+- **Reason**: the review checks the Session 3 acceptance criteria; one numbering avoids mismatches between spec, tests and demo.
+- **Impact**: spec 004, migration 0005, `sql/seed-extension.sql`, `src/routes/courses.ts`, `client/components/ExtensionPanel.tsx`, `tests/integration/courses.test.ts`, UI tests.
+- **Status**: proposed by Claude 2026-12-10, student approval pending.
