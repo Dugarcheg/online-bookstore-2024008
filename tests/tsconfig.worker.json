@@ -17,6 +17,7 @@
     "unit/queue-handler.test.ts",
     "fixtures/fake-ai.ts",
     "integration/events.test.ts",
+    "unit/validation.test.ts",
     "../worker-configuration.d.ts"
   ]
 }

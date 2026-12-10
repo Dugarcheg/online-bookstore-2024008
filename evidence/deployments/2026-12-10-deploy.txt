@@ -1,0 +1,47 @@
+366cad1294f209f6f9e60d769439751d40e5a131
+366cad1 Session 4: regression, validation and UI race tests; search harness; demo deploy env
+-rw-r--r-- 1 dugar dugar  302 Dec  8 12:24 public/index.html
+-rw-r--r-- 1 dugar dugar 1.6K Dec  8 12:24 public/styles.css
+
+public/assets/:
+total 1.7M
+-rw-r--r-- 1 dugar dugar 200K Dec 10 12:15 app.js
+-rw-r--r-- 1 dugar dugar 1.5M Dec  8 17:12 app.js.map
+
+ ⛅️ wrangler 4.172.1
+────────────────────
+🌀 Building list of assets...
+✨ Read 5 files from the assets directory /home/dugar/Projects/online-bookstore-2024008/public
+🌀 Starting asset upload...
+🌀 Found 4 new or modified static assets to upload. Proceeding with upload...
++ /index.html
++ /assets/app.js.map
++ /styles.css
++ /assets/app.js
+Uploaded 1 of 4 assets
+Uploaded 2 of 4 assets
+Uploaded 4 of 4 assets
+✨ Success! Uploaded 4 files (4.18 sec)
+
+Total Upload: 25.46 KiB / gzip: 7.11 KiB
+Your Worker has access to the following bindings:
+Binding                                                                  Resource                  
+env.ORDER_QUEUE (bookstore-2024008-order-events)                         Queue                     
+env.DB (bookstore-db)                                                    D1 Database               
+env.VECTORIZE (bookstore-2024008-books-demo)                             Vectorize Index           
+env.AI                                                                   AI                        
+env.AI_LIMITER (10 requests/60s)                                         Rate Limit                
+env.ASSETS                                                               Assets                    
+env.WRITES_ENABLED ("false")                                             Environment Variable      
+env.DEV_ROUTES ("false")                                                 Environment Variable      
+env.SEMANTIC_MIN_SCORE ("0.62")                                          Environment Variable      
+env.GENERATION_MODEL ("@cf/meta/llama-3.3-70b-instruct-fp8-f...")        Environment Variable      
+
+Uploaded online-bookstore-2024008-demo (12.89 sec)
+Deployed online-bookstore-2024008-demo triggers (5.25 sec)
+  https://online-bookstore-2024008-demo.dugarcheg.workers.dev
+  schedule: */5 * * * *
+  Producer for bookstore-2024008-order-events
+  Consumer for bookstore-2024008-order-events
+Current Version ID: 84c8fab9-8c1f-4cf8-b901-4f19fe3eb3f1
+2026-12-10T04:15:51Z

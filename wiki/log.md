@@ -28,3 +28,11 @@
 - Updated: index.md, transactional-outbox.md.
 - Not changed: raw/, specs/, src/, migrations/, tests/, evidence/.
 - Performed by: Claude (claude.ai), to be reviewed by the student before commit; OpenClaw ingest/lint (Step 8-4) not run.
+
+## 2026-12-10 ingest #4 (Session 4, Lab 4 Step 6-5)
+- Read: docs/search-evaluation.md, docs/deployment-report.md, docs/spec-convergence.md, docs/traceability.md, evidence/tests/2026-12-10-session4-*.txt, evidence/sql/2026-12-10-session4-*.txt, evidence/deployments/2026-12-10-*.txt.
+- Created: search-evaluation.md, deployment-safety.md.
+- Updated: index.md, test-results-and-lessons.md (Session 4 runs).
+- Not changed: raw/, specs/, src/, migrations/, tests/, evidence/.
+- Performed by: Claude (claude.ai), to be reviewed by the student before commit. OpenClaw wiki ingest and lint (Step 6-5, 6-6): Not run.
+- Lint by Claude (manual): new pages link only existing pages ([[fts5-search]], [[semantic-search]], [[database-transactions]]); no secrets, request keys or account IDs; every number cites an evidence file and commit 366cad1.

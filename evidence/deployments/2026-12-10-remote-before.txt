@@ -1,0 +1,82 @@
+
+ ⛅️ wrangler 4.172.1
+────────────────────
+Resource location: remote 
+
+Migrations to be applied:
+┌───────────────────────────┐
+│ Name                      │
+├───────────────────────────┤
+│ 0001_initial.sql          │
+├───────────────────────────┤
+│ 0002_fts.sql              │
+├───────────────────────────┤
+│ 0003_outbox.sql           │
+├───────────────────────────┤
+│ 0004_event_processing.sql │
+├───────────────────────────┤
+│ 0005_courses.sql          │
+└───────────────────────────┘
+
+ ⛅️ wrangler 4.172.1
+────────────────────
+Resource location: remote 
+
+🌀 Executing on remote database bookstore-db (9eb959ed-2983-40a4-96dd-4861092ecdd6):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 1 command in 0.28ms
+[
+  {
+    "results": [
+      {
+        "name": "_cf_KV",
+        "type": "table"
+      },
+      {
+        "name": "d1_migrations",
+        "type": "table"
+      },
+      {
+        "name": "sqlite_sequence",
+        "type": "table"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "HKG",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.2766
+      },
+      "duration": 0.2766,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 24576,
+      "rows_read": 7,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]
+
+ ⛅️ wrangler 4.172.1
+────────────────────
+Resource location: remote 
+
+🚧 Time Traveling...
+⚠️ The current bookmark is '00000001-00000004-0000513d-fdb0d7a64a7ecd1bd8776fb5828feafb'
+⚡️ To restore to this specific bookmark, run:
+ `wrangler d1 time-travel restore bookstore-db --bookmark=00000001-00000004-0000513d-fdb0d7a64a7ecd1bd8776fb5828feafb`
+      
+
+ ⛅️ wrangler 4.172.1
+────────────────────
+📋 Fetching index info...
+┌────────────┬─────────────┬───────────────────────┬───────────────────────┐
+│ dimensions │ vectorCount │ processedUpToMutation │ processedUpToDatetime │
+├────────────┼─────────────┼───────────────────────┼───────────────────────┤
+│ 384        │ 0           │                       │                       │
+└────────────┴─────────────┴───────────────────────┴───────────────────────┘

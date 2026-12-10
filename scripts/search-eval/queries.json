@@ -1,0 +1,16 @@
+{
+  "dataset": "sql/seed.sql, 17 books (ids 1-17); same IDs in the Vectorize dev index (Session 3 reindex)",
+  "labeledBy": "Claude (draft) from titles and descriptions in sql/seed.sql before the Session 4 runs; to be reviewed and approved by the student before running. Session 3 semantic results for 'database' were already known (docs/search-evaluation.md).",
+  "relevanceRule": "A book is relevant when its title and description show it is mainly about what the query asks for. Author names do not make a book relevant.",
+  "queries": [
+    {"id": "Q1", "type": "Exact title", "q": "Relational Database Design", "relevant": [3]},
+    {"id": "Q2", "type": "Keyword", "q": "database", "relevant": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13],
+     "note": "Book 11 (Practical Data Engineering) matches only through its author 'Database Research Group' and is not about databases."},
+    {"id": "Q3", "type": "Case", "q": "DATABASE", "relevant": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13]},
+    {"id": "Q4", "type": "Whitespace", "q": "  database  ", "relevant": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13]},
+    {"id": "Q5", "type": "Natural language", "q": "How to learn database design", "relevant": [1, 3, 7],
+     "note": "Introductory relational text (1), normalization (3), first SQL steps (7). Graph modeling (9) judged not relevant for a beginner."},
+    {"id": "Q6", "type": "Natural language", "q": "keeping data safe from attackers", "relevant": [6]},
+    {"id": "Q7", "type": "No match", "q": "zzznomatch", "relevant": []}
+  ]
+}
