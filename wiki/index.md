@@ -14,6 +14,11 @@ First ingest: 2026-12-07 (Lab 1 Step 9). Rules: WIKI-RULES.md.
 | [[fts5-search]] | LIKE vs FTS5, triggers, backfill, CHG-004 limits |
 | [[transactional-outbox]] | order.created rows written in the purchase batch |
 | [[react-purchase-flow]] | PurchaseForm, OrderReceipt, inventory refresh |
+| [[idempotent-consumer]] | Inbox pattern, one batch, duplicate delivery (Session 3) |
+| [[sales-daily-read-model]] | Materialized read model, rebuildable |
+| [[semantic-search]] | Embeddings, Vectorize, D1 hydration, threshold calibration |
+| [[grounded-rag]] | Retrieval, generation, ID validation, D1 re-read |
+| [[individual-extension]] | Courses M:N, CHG-006, seeded fault exercise |
 
 ## Sources ingested
 

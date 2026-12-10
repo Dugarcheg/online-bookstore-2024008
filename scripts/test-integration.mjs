@@ -28,6 +28,8 @@ async function startWorker(state, writes) {
   // The seed is passed with --command=<sql> (one argument, so leading '--' comments are not parsed as flags), not --file: wrangler 4.50.0 `d1 execute --file` intermittently fails with
   // "A FileHandle object was closed during garbage collection" (seen 2026-12-08 on Node 22 and Node 26).
   await run(['d1','execute','DB','--local','--config','wrangler.json','--persist-to',state,`--command=${await readFile(join(temp,'sql','seed.sql'),'utf8')}`]);
+  // Lab 3 (specs/004-university-textbook-store): extension seed after the common seed.
+  await run(['d1','execute','DB','--local','--config','wrangler.json','--persist-to',state,`--command=${await readFile(join(temp,'sql','seed-extension.sql'),'utf8')}`]);
   const port = await freePort();
   const url = `http://127.0.0.1:${port}`;
   const worker = spawn(process.execPath,[wranglerBin,'dev','--local','--config','wrangler.json','--ip','127.0.0.1','--port',String(port),'--persist-to',state,'--var',`WRITES_ENABLED:${writes}`],{cwd:temp,env,stdio:'inherit'});
@@ -44,7 +46,9 @@ try {
   await symlink(join(root,'node_modules'),join(temp,'node_modules'),process.platform === 'win32' ? 'junction' : 'dir');
   // A fixed, local-only config: never inherit remote resources or .dev.vars.
   const config = JSON.parse(await readFile(join(root,'wrangler.jsonc'),'utf8'));
-  const local = {name:'bookstore-integration',main:'src/index.ts',compatibility_date:config.compatibility_date,assets:config.assets,d1_databases:[{binding:'DB',database_name:'bookstore-test',database_id:'00000000-0000-0000-0000-000000000001',migrations_dir:'migrations'}],vars:{WRITES_ENABLED:'false'}};
+  const local = {name:'bookstore-integration',main:'src/index.ts',compatibility_date:config.compatibility_date,assets:config.assets,d1_databases:[{binding:'DB',database_name:'bookstore-test',database_id:'00000000-0000-0000-0000-000000000001',migrations_dir:'migrations'}],ratelimits:config.ratelimits,vars:{WRITES_ENABLED:'false',DEV_ROUTES:'false',SEMANTIC_MIN_SCORE:config.vars.SEMANTIC_MIN_SCORE,GENERATION_MODEL:config.vars.GENERATION_MODEL}};
+  // Lab 3 (specs/003-events-recommendation FR-TEST-01): no Queue, AI or Vectorize bindings here, so tests never reach
+  // remote services. Without ORDER_QUEUE every publication fails and events stay in the outbox (recoverable publication).
   await writeFile(join(temp,'wrangler.json'),JSON.stringify(local));
   const readState = join(temp,'state'), writeState = join(temp,'state-writes');
   const readUrl = await startWorker(readState, 'false');

@@ -1,7 +1,7 @@
-import type {Book, Category, Health, Purchase, Receipt, RankedBook} from './types';
+import type {Book, Category, Course, CourseBook, Health, OrderStatus, Purchase, Receipt, RankedBook, RecommendationResult} from './types';
 export type ErrorCode = 'INVALID_INPUT' | 'WRITES_DISABLED' | 'CUSTOMER_NOT_FOUND' | 'BOOK_NOT_FOUND' |
   'INSUFFICIENT_STOCK' | 'IDEMPOTENCY_CONFLICT' | 'RATE_LIMITED' | 'DEPENDENCY_UNAVAILABLE' |
-  'INTERNAL_ERROR' | 'NOT_IMPLEMENTED' | 'NOT_FOUND' | 'METHOD_NOT_ALLOWED' | 'UNKNOWN';
+  'INTERNAL_ERROR' | 'NOT_IMPLEMENTED' | 'NOT_FOUND' | 'METHOD_NOT_ALLOWED' | 'ORDER_NOT_FOUND' | 'COURSE_NOT_FOUND' | 'UNKNOWN';
 export class ApiError extends Error {
   constructor(public status: number, public code: ErrorCode, message: string) { super(message); this.name = 'ApiError'; }
 }
@@ -49,7 +49,15 @@ export const searchBooks = async (q: string, signal?: AbortSignal, mode: SearchM
   toBooks(await json<unknown>(`/api/books/search?q=${encodeURIComponent(q)}${mode === 'fts' ? '&mode=fts' : ''}`, {signal}));
 // specs/002-purchase: POST /api/orders. Non-2xx responses throw ApiError with the error code.
 export const purchase = (body: Purchase) => json<Receipt>('/api/orders', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
-// Later labs (not implemented by the Worker yet).
-export const getOrderStatus = (id: number, key: string) => json<{status: 'pending' | 'processed'}>(`/api/orders/${id}/status`, {headers: {'X-Request-Key': key}});
-export const semanticSearch = (q: string, signal?: AbortSignal) => json<{books: RankedBook[]}>(`/api/books/semantic?q=${encodeURIComponent(q)}`, {signal});
-export const recommend = (question: string, signal?: AbortSignal) => json<{answer: string; books: Book[]}>('/api/recommendations', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question}), signal});
+// specs/003-events-recommendation (Session 3). The request key travels only in a header, never in the URL.
+export const getOrderStatus = (id: number, key: string, signal?: AbortSignal) =>
+  json<{status: OrderStatus}>(`/api/orders/${id}/status`, {headers: {'X-Request-Key': key}, signal});
+export const semanticSearch = (q: string, signal?: AbortSignal) =>
+  json<{books: RankedBook[]}>(`/api/books/semantic?q=${encodeURIComponent(q)}`, {signal});
+export const getRecommendations = (question: string, signal?: AbortSignal) =>
+  json<RecommendationResult>('/api/recommendations', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question}), signal});
+// specs/004-university-textbook-store.
+export const getCourses = (signal?: AbortSignal) => json<{courses: Course[]}>('/api/courses', {signal});
+// CHG-006: all=true is sent only when the student asks for every linked textbook.
+export const getCourseBooks = (courseId: number, signal?: AbortSignal, all = false) =>
+  json<{books: CourseBook[]}>(`/api/courses/${courseId}/books${all ? '?all=true' : ''}`, {signal});

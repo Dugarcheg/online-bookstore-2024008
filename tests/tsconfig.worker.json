@@ -1,12 +1,22 @@
 {
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "lib": ["ES2022"],
-    "types": ["node"]
+    "lib": [
+      "ES2022"
+    ],
+    "types": [
+      "node"
+    ]
   },
   "include": [
     "concurrency/negative-control.test.ts",
     "concurrency/unsafe-purchase.ts",
+    "unit/retrieval.test.ts",
+    "unit/recommendation.test.ts",
+    "unit/ai-routes.test.ts",
+    "unit/queue-handler.test.ts",
+    "fixtures/fake-ai.ts",
+    "integration/events.test.ts",
     "../worker-configuration.d.ts"
   ]
 }

@@ -55,3 +55,21 @@
 - New tests: AC-FTS-03 (default mode unchanged), AC-FTS-04 (bad mode, 101 characters), 48/49-byte LIKE boundary (ASCII and Cyrillic).
 - Approved by: student, 2026-12-08 (together with specs/002-purchase/spec.md).
 - Status: approved; implementation on branch `feature/002-purchase` (tasks T005, T010).
+
+## CHG-005: Align the individual extension spec with Session 3 (2026-12-10)
+
+- **Previous**: `specs/004-university-textbook-store` Lab 1 draft: `courses(code, title, term)`, `course_books.requirement TEXT`, AC-EXT-01..05 in its own numbering, staff POST links and a reverse lookup endpoint.
+- **New**: Session 3 Step 6-4/6-5 model and numbering: `courses(course_code UNIQUE, course_name)`, `course_books.required 0/1`, AC-EXT-01..05 as in the course document; links from seed only; migration `0005_courses.sql`.
+- **Reason**: the review checks the Session 3 acceptance criteria; one numbering avoids mismatches between spec, tests and demo.
+- **Impact**: spec 004, migration 0005, `sql/seed-extension.sql`, `src/routes/courses.ts`, `client/components/ExtensionPanel.tsx`, `tests/integration/courses.test.ts`, UI tests.
+- **Status**: proposed by Claude 2026-12-10, student approval pending.
+
+## CHG-006: Show required textbooks by default (2026-12-10)
+
+- **Origin**: Session 3 Step 7. The AI error used here (`SELECT * FROM books WHERE category_id = 1` for course textbooks) is an **instructor-seeded fault exercise**: the agent did not actually produce it in this project.
+- **Fault analysis**: `category_id` is a book classification, not a course. On the seed it returns 12 books of category 1, while DB301 has 3 linked textbooks (1, 3, 7). It ignores the M:N junction table and violates AC-EXT-04. Corrected query: parameterized JOIN of `course_books` and `books` on `cb.course_id = ?`. Regression test: `tests/integration/courses.test.ts` ("Step 7 fault exercise").
+- **Previous requirement**: display all linked textbooks.
+- **New requirement**: display required textbooks by default; `GET /api/courses/{id}/books?all=true` and the "Show all textbooks" checkbox show all (AC-EXT-06).
+- **Reason**: students find required textbooks faster.
+- **Impact**: spec 004 (AC-EXT-06, FR-EXT-06), `src/routes/courses.ts` (`AND (? = 1 OR cb.required = 1)`), `client/api.ts`, `ExtensionPanel`, integration and UI tests. AC-EXT-01/02/04 tests now use `?all=true`.
+- **Status**: proposed by Claude 2026-12-10, student approval pending.

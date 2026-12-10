@@ -21,3 +21,10 @@
 - Not changed: raw/, specs/, src/, migrations/, tests/, evidence/.
 - Performed by: Claude (claude.ai), reviewed by the student before commit; the OpenClaw lint run (Step 15.5) is separate.
 - Not verified by a log file: typecheck and build exit codes (terminal only).
+
+## 2026-12-10 ingest #3 (Session 3, Lab 3 Step 8)
+- Read: specs/003-events-recommendation, specs/004-university-textbook-store, docs/changes.md (CHG-005, CHG-006), docs/search-evaluation.md, evidence/tests/2026-12-10-session3-*.txt, evidence/sql/2026-12-10-session3-*.txt.
+- Created: idempotent-consumer.md, sales-daily-read-model.md, semantic-search.md, grounded-rag.md, individual-extension.md.
+- Updated: index.md, transactional-outbox.md.
+- Not changed: raw/, specs/, src/, migrations/, tests/, evidence/.
+- Performed by: Claude (claude.ai), to be reviewed by the student before commit; OpenClaw ingest/lint (Step 8-4) not run.

@@ -86,3 +86,19 @@ Each entry: what was asked, what the AI produced, what I checked, what I changed
   - The 17 = 17 index count is in fts.test.ts, not fts-backfill.test.ts (that file checks ids 1-13 after upgrading 0001 + seed).
   - AC-UI-04/05 were judged only from the mocked UI tests; the browser screenshots (evidence/browser/lab2-*.png) were not cited.
 - Lesson: an AI convergence verdict needs the same check as a test report; counts and status codes were wrong although the conclusion was right.
+
+## 2026-12-10 Session 3 (Lab 3, Core B)
+
+- Tool: Claude (claude.ai project thread). The OpenClaw main agent was not used for Session 3 (time: defense the same day; OpenRouter free quota). Telegram prompts 1, 2 and the wiki ingest/lint prompt: Not run.
+- Claude read the Session 3 guide, the repository at da08d79 (core-a) and the Session 2 notes, drafted spec 003 and the spec 004 revision (CHG-005), wrote the code and tests, ran typecheck/unit/ui/integration in its own environment and handed the work over as git bundles (5 + 1 + 1 commits, author "Claude (AI assistant)"). I ran every check on my machine (6b9d68c: typecheck, build exit 0; unit 24/24, ui 31/31, integration exit 0).
+- Errors and corrections during the session:
+  - `wrangler queues create` failed with "The specified queue settings are invalid": wrangler 4.50.0 sends a 4-day message retention by default. Claude guessed the free-plan 24 h limit; with `--message-retention-period-secs 86400` both queues were created (cause not confirmed by Cloudflare's response text).
+  - The guide's generation model `@cf/meta/llama-3.1-8b-instruct` is not listed by `wrangler ai models`; Claude first picked `-fp8` from the generated types without checking the account list, then switched to `@cf/meta/llama-3.3-70b-instruct-fp8-fast` (listed) and made the model a `GENERATION_MODEL` var.
+  - wrangler 4.50.0 `dev` failed with "Could not create remote preview session" for the AI/Vectorize remote bindings; `npx wrangler@4.172.1 dev` (project pin unchanged) worked. Cause not determined.
+  - First semantic queries returned nothing: Vectorize upserts are asynchronous (vectorCount 0, then 17 about 1-2 minutes later).
+  - The guide's threshold 0.5 let an off-topic query through (7 books, max 0.601); calibrated to 0.62 (docs/search-evaluation.md).
+  - Claude's own bug caught by its unit test: `Number('')` is 0, so an empty threshold string was accepted; fixed before handover.
+  - Claude first reported "unit 33" in chat; the real count is 24.
+  - Claude's first seed change broke the Session 2 backfill test (courses inserted into a 0001-only schema); the extension seed moved to `sql/seed-extension.sql`.
+  - During `wrangler dev` a keystroke in the dev terminal switched it to remote mode (remote D1); it was stopped and restarted locally. Whether any request reached the remote mode was not checked.
+- Step 7 (AI error analysis): the `category_id` query is an **instructor-seeded fault exercise**; no agent produced it in this project.

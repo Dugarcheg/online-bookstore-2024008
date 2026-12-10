@@ -1,0 +1,33 @@
+
+> online-bookstore-capstone@0.1.0 test:unit
+> vitest run --config vitest.config.ts --project unit
+
+
+ RUN  v3.2.4 /home/dugar/Projects/online-bookstore-2024008
+
+ ✓ |unit| tests/unit/http.test.ts (1 test) 12ms
+ ✓ |unit| tests/unit/retrieval.test.ts (5 tests) 23ms
+ ✓ |unit| tests/unit/recommendation.test.ts (8 tests) 41ms
+stderr | tests/unit/queue-handler.test.ts > queue handler > invalid message bodies are retried (then dead-lettered by the queue), never acked
+Invalid order event message
+Invalid order event message
+Invalid order event message
+Invalid order event message
+
+ ✓ |unit| tests/unit/queue-handler.test.ts (3 tests) 18ms
+stderr | tests/unit/ai-routes.test.ts > AI routes > SEM-T06 / RAG-T07: AI or Vectorize failure -> 503 DEPENDENCY_UNAVAILABLE
+Semantic search failed Error
+
+stderr | tests/unit/ai-routes.test.ts > AI routes > SEM-T06 / RAG-T07: AI or Vectorize failure -> 503 DEPENDENCY_UNAVAILABLE
+Semantic search failed Error
+
+stderr | tests/unit/ai-routes.test.ts > AI routes > SEM-T06 / RAG-T07: AI or Vectorize failure -> 503 DEPENDENCY_UNAVAILABLE
+Recommendation failed Error
+
+ ✓ |unit| tests/unit/ai-routes.test.ts (7 tests) 55ms
+
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+   Start at  10:38:39
+   Duration  1.73s (transform 730ms, setup 0ms, collect 1.15s, tests 148ms, environment 5ms, prepare 2.76s)
+
